@@ -14,7 +14,7 @@
     <!-- Google Fonts: Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
     <!-- Tailwind Custom Configuration -->
     <script>
@@ -39,18 +39,13 @@
                         }
                     },
                     animation: {
-                        'fade-in': 'fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards',
-                        'blob': 'blob 9s infinite ease-in-out',
+                        'blob': 'blob 10s infinite ease-in-out',
                     },
                     keyframes: {
-                        fadeIn: {
-                            '0%': { opacity: '0', transform: 'translateY(12px)' },
-                            '100%': { opacity: '1', transform: 'translateY(0)' },
-                        },
                         blob: {
                             '0%': { transform: 'translate(0px, 0px) scale(1)' },
-                            '33%': { transform: 'translate(24px, -36px) scale(1.08)' },
-                            '66%': { transform: 'translate(-18px, 18px) scale(0.94)' },
+                            '33%': { transform: 'translate(22px, -28px) scale(1.06)' },
+                            '66%': { transform: 'translate(-18px, 18px) scale(0.95)' },
                             '100%': { transform: 'translate(0px, 0px) scale(1)' },
                         }
                     }
@@ -66,28 +61,194 @@
             outline-offset: 2px;
         }
 
-        /* SPA Page Section Fade-In Animation */
-        .page-section:not(.hidden) {
-            display: block;
-            animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-        }
-
         /* Subtle Radial Dot-Grid Background */
         .bg-dot-grid {
             background-image: radial-gradient(#cbd5e1 1.25px, transparent 1.25px);
             background-size: 26px 26px;
-            mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 50%, transparent 100%);
-            -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 50%, transparent 100%);
+            mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, #000 45%, transparent 100%);
+            -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, #000 45%, transparent 100%);
+        }
+
+        /* Scroll-Morphing Glassmorphic Navbar */
+        #main-nav {
+            background-color: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            transition: background-color 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+        #main-nav-inner {
+            height: 5rem;
+            transition: height 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        #main-nav.nav-scrolled {
+            background-color: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            box-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.12);
+            border-bottom-color: rgba(203, 213, 225, 0.9);
+        }
+        #main-nav.nav-scrolled #main-nav-inner {
+            height: 4rem;
+        }
+
+        /* Active Nav Link Underline */
+        .nav-link {
+            position: relative;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            left: 1rem;
+            right: 1rem;
+            bottom: 0.25rem;
+            height: 2px;
+            background: linear-gradient(90deg, #2563eb, #60a5fa);
+            border-radius: 9999px;
+            transform: scaleX(0);
+            transform-origin: center;
+            transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .nav-link.is-active::after {
+            transform: scaleX(1);
+        }
+
+        /* Smooth Mobile Menu Slide */
+        #mobile-menu {
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            pointer-events: none;
+            transition: max-height 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
+        }
+        #mobile-menu.is-open {
+            max-height: 320px;
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        /* Defensive Scroll-Reveal System:
+           Elements are visible by default in raw HTML/CSS.
+           JS only adds .reveal-hidden if IntersectionObserver is supported,
+           and removes it immediately on intersection or after 1200ms safety fallback. */
+        .reveal,
+        .reveal-left,
+        .reveal-right,
+        .reveal-scale {
+            transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+            will-change: opacity, transform;
+        }
+        .reveal.reveal-hidden {
+            opacity: 0;
+            transform: translate3d(0, 24px, 0);
+        }
+        .reveal-left.reveal-hidden {
+            opacity: 0;
+            transform: translate3d(-30px, 0, 0);
+        }
+        .reveal-right.reveal-hidden {
+            opacity: 0;
+            transform: translate3d(30px, 0, 0);
+        }
+        .reveal-scale.reveal-hidden {
+            opacity: 0;
+            transform: scale(0.95) translate3d(0, 16px, 0);
+        }
+
+        /* Calculator Preset & Term Active States */
+        .preset-btn.is-active {
+            background-color: #2563eb;
+            color: #ffffff;
+            border-color: #2563eb;
+            box-shadow: 0 6px 16px -4px rgba(37, 99, 235, 0.45);
+        }
+        .term-btn.is-active {
+            background-color: #2563eb;
+            color: #ffffff;
+            box-shadow: 0 4px 12px -2px rgba(37, 99, 235, 0.45);
+        }
+
+        /* Scroll-Scrubbed Process Step Active State */
+        .process-step-card {
+            transition: border-color 0.35s ease, box-shadow 0.35s ease, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .process-step-card.step-active {
+            border-color: rgba(37, 99, 235, 0.55);
+            box-shadow: 0 22px 42px -14px rgba(37, 99, 235, 0.2), 0 0 0 1px rgba(37, 99, 235, 0.18);
+            transform: translateY(-6px);
+        }
+        .process-step-card.step-active .step-number-badge {
+            background: linear-gradient(135deg, #2563eb, #3b82f6);
+            color: #ffffff;
+            box-shadow: 0 10px 22px -6px rgba(37, 99, 235, 0.55);
+            transform: scale(1.1);
+            border-color: transparent;
+        }
+
+        /* Hover Sheen on Cards */
+        .sheen-card {
+            position: relative;
+            overflow: hidden;
+        }
+        .sheen-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 60%;
+            height: 100%;
+            background: linear-gradient(120deg, transparent, rgba(37, 99, 235, 0.06), transparent);
+            transform: skewX(-20deg);
+            transition: left 0.65s ease;
+            pointer-events: none;
+        }
+        .sheen-card:hover::before {
+            left: 140%;
+        }
+
+        /* Custom Range Slider */
+        input[type="range"].brand-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 8px;
+            border-radius: 9999px;
+            background: #334155;
+            outline: none;
+        }
+        input[type="range"].brand-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #2563eb, #3b82f6);
+            border: 3px solid #ffffff;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.45);
+            cursor: pointer;
+            transition: transform 0.15s ease;
+        }
+        input[type="range"].brand-slider::-webkit-slider-thumb:hover {
+            transform: scale(1.12);
+        }
+        input[type="range"].brand-slider::-moz-range-thumb {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #2563eb, #3b82f6);
+            border: 3px solid #ffffff;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.45);
+            cursor: pointer;
         }
 
         /* Smooth FAQ Accordion Transition */
         .faq-content {
             display: grid;
             grid-template-rows: 0fr;
-            transition: grid-template-rows 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            opacity: 0;
+            transition: grid-template-rows 0.32s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
         }
         .faq-item[data-open="true"] .faq-content {
             grid-template-rows: 1fr;
+            opacity: 1;
         }
         .faq-inner {
             overflow: hidden;
@@ -99,17 +260,51 @@
             transform: rotate(180deg);
         }
 
+        /* Thank You SVG Checkmark Draw-In */
+        .check-circle-path {
+            stroke-dasharray: 166;
+            stroke-dashoffset: 166;
+        }
+        .check-tick-path {
+            stroke-dasharray: 48;
+            stroke-dashoffset: 48;
+        }
+        #thank-you.play-celebration .check-circle-path {
+            animation: drawStroke 0.65s cubic-bezier(0.65, 0, 0.45, 1) forwards;
+        }
+        #thank-you.play-celebration .check-tick-path {
+            animation: drawStroke 0.4s cubic-bezier(0.65, 0, 0.45, 1) 0.45s forwards;
+        }
+        @keyframes drawStroke {
+            to { stroke-dashoffset: 0; }
+        }
+
+        /* Reduced Motion Support */
         @media (prefers-reduced-motion: reduce) {
-            .animate-blob,
-            .page-section:not(.hidden) {
-                animation: none !important;
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+            .reveal-hidden {
+                opacity: 1 !important;
+                transform: none !important;
+            }
+            .check-circle-path, .check-tick-path {
+                stroke-dashoffset: 0 !important;
             }
         }
     </style>
 </head>
-<body class="font-sans text-slate-800 bg-slate-50 antialiased flex flex-col min-h-screen relative selection:bg-brand-100 selection:text-brand-900 overflow-x-hidden">
+<body class="font-sans text-slate-800 bg-[#f8fafc] antialiased flex flex-col min-h-screen relative selection:bg-brand-100 selection:text-brand-900 overflow-x-hidden">
 
-    <!-- Top Slide-Down Notification Toast -->
+    <!-- LIVE SCROLL PROGRESS BAR (3px Gradient) -->
+    <div class="fixed top-0 left-0 right-0 h-[3px] z-[100] bg-transparent pointer-events-none">
+        <div id="scroll-progress" class="h-full w-0 bg-gradient-to-r from-brand-600 via-blue-400 to-cyan-400 shadow-[0_0_10px_rgba(37,99,235,0.65)] will-change-[width]"></div>
+    </div>
+
+    <!-- TOP SLIDE-DOWN NOTIFICATION TOAST -->
     <div id="copy-toast" role="status" aria-live="polite" class="fixed top-0 left-1/2 transform -translate-x-1/2 -translate-y-full bg-slate-900/95 backdrop-blur-md text-white px-5 py-3 rounded-xl shadow-2xl transition-transform duration-300 z-[9999] flex items-center gap-3 font-medium border border-slate-700/80 text-sm pointer-events-none">
         <div class="bg-emerald-500/20 p-1 rounded-full">
             <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -119,10 +314,10 @@
         <span id="copy-toast-text">Email copied to clipboard!</span>
     </div>
 
-    <!-- Sticky Glassmorphism Navbar -->
-    <nav id="main-nav" class="bg-white/85 backdrop-blur-lg border-b border-slate-200/70 sticky top-0 z-50 transition-all duration-300">
+    <!-- SCROLL-MORPHING GLASSMORPHIC NAVBAR -->
+    <nav id="main-nav" class="border-b border-slate-200/70 sticky top-0 z-50">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center h-20">
+            <div id="main-nav-inner" class="flex justify-between items-center">
                 <!-- Brand Logo -->
                 <div class="flex-shrink-0 flex items-center">
                     <a href="#home" data-navigate="home" class="flex items-center gap-2.5 text-2xl font-extrabold tracking-tight text-slate-900 group cursor-pointer">
@@ -137,10 +332,10 @@
 
                 <!-- Desktop Navigation -->
                 <div class="hidden md:flex items-center space-x-2">
-                    <a href="#home" data-navigate="home" class="nav-link px-4 py-2 rounded-lg text-sm font-semibold text-brand-600 bg-brand-50/80 transition-all cursor-pointer">
+                    <a href="#home" data-navigate="home" class="nav-link is-active px-4 py-2.5 rounded-lg text-sm font-semibold text-brand-600 transition-colors cursor-pointer">
                         Home
                     </a>
-                    <a href="#about" data-navigate="about" class="nav-link px-4 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-brand-600 hover:bg-brand-50/60 transition-all cursor-pointer">
+                    <a href="#about" data-navigate="about" class="nav-link px-4 py-2.5 rounded-lg text-sm font-semibold text-slate-600 hover:text-brand-600 transition-colors cursor-pointer">
                         About Us
                     </a>
                     <div class="pl-3">
@@ -168,8 +363,8 @@
             </div>
         </div>
 
-        <!-- Mobile Dropdown Menu -->
-        <div id="mobile-menu" class="md:hidden hidden bg-white/95 backdrop-blur-xl border-b border-slate-200 absolute w-full shadow-xl">
+        <!-- Smooth Sliding Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="md:hidden bg-white/95 backdrop-blur-xl border-b border-slate-200 absolute w-full shadow-xl">
             <div class="px-4 pt-3 pb-5 space-y-1.5">
                 <a href="#home" data-navigate="home" class="mobile-link block px-4 py-3 text-base font-semibold text-brand-600 bg-brand-50 rounded-xl transition-colors">
                     Home
@@ -187,311 +382,209 @@
         </div>
     </nav>
 
-    <!-- MAIN CONTENT AREA: 4 SEPARATE SPA PAGE VIEWS -->
+    <!-- MAIN CONTENT AREA: TRUE 4-PAGE SPA -->
     <main class="flex-grow">
 
         <!-- ================================================================ -->
-        <!-- PAGE 1: HOME                                                     -->
+        <!-- PAGE 1: HOME (VISIBLE BY DEFAULT)                                -->
         <!-- ================================================================ -->
         <div id="home" class="page-section">
 
-            <!-- Hero Section -->
-            <section class="relative bg-white overflow-hidden pt-16 pb-20 lg:pt-24 lg:pb-28 border-b border-slate-200/80">
-                <!-- Radial Dot-Grid Texture -->
-                <div class="absolute inset-0 bg-dot-grid opacity-75 pointer-events-none"></div>
+            <!-- 1. CENTERED HERO SECTION (NO PARTNERSHIP SNAPSHOT CARD) -->
+            <section id="hero-section" class="relative bg-white overflow-hidden pt-20 pb-20 lg:pt-28 lg:pb-24 border-b border-slate-200/80">
+                <!-- Multi-Layer Parallax Background -->
+                <div data-parallax="0.14" class="absolute inset-0 bg-dot-grid opacity-75 pointer-events-none will-change-transform"></div>
+                <div data-parallax="-0.12" class="absolute -top-24 right-0 w-96 h-96 rounded-full bg-brand-200/50 blur-3xl pointer-events-none animate-blob will-change-transform"></div>
+                <div data-parallax="0.18" class="absolute bottom-0 -left-24 w-96 h-96 rounded-full bg-blue-100/70 blur-3xl pointer-events-none animate-blob will-change-transform" style="animation-delay: 3s;"></div>
 
-                <!-- Ambient Blue Glows -->
-                <div class="absolute -top-24 right-0 w-96 h-96 rounded-full bg-brand-200/45 blur-3xl pointer-events-none animate-blob"></div>
-                <div class="absolute bottom-0 -left-24 w-96 h-96 rounded-full bg-blue-100/60 blur-3xl pointer-events-none animate-blob" style="animation-delay: 3s;"></div>
+                <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+                    <!-- Live-Dot Pill Badge -->
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-50 border border-brand-200/80 text-brand-700 text-xs sm:text-sm font-semibold mb-8 shadow-sm">
+                        <span class="relative flex h-2.5 w-2.5">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-500 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-brand-600"></span>
+                        </span>
+                        Serving Columbus, OH On-Site &bull; Nationwide Remote
+                    </div>
 
+                    <!-- Bold Headline -->
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 tracking-tight leading-[1.08] mb-6">
+                        Marketing with <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-600 via-blue-500 to-brand-500">$0 Upfront Cost</span>.<br class="hidden sm:inline" /> We only win when you win.
+                    </h1>
+
+                    <!-- Subheadline -->
+                    <p class="text-lg md:text-xl text-slate-600 max-w-2xl mx-auto mb-10 leading-relaxed">
+                        A true performance-based partnership. We build your campaigns, run your ads, and manage your social media. We only get paid by commission if the campaign works.
+                    </p>
+
+                    <!-- Dual CTA Buttons -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-10">
+                        <button type="button" data-navigate="contact" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-gradient-to-r from-brand-600 via-brand-500 to-blue-500 bg-[length:200%_auto] bg-left hover:bg-right text-white px-8 py-4 rounded-xl font-bold text-base sm:text-lg transition-all duration-300 shadow-lg shadow-brand-600/25 hover:shadow-xl hover:shadow-brand-600/35 hover:-translate-y-0.5 cursor-pointer">
+                            Get Started &mdash; $0 Upfront
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                            </svg>
+                        </button>
+                        <button type="button" data-navigate="home" data-scroll-target="how-it-works" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white text-slate-700 hover:text-brand-600 border border-slate-200 hover:border-brand-300 px-8 py-4 rounded-xl font-semibold text-base sm:text-lg transition-all duration-200 shadow-sm hover:shadow hover:bg-slate-50 cursor-pointer">
+                            See How It Works
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"></path>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <!-- Micro-Highlights Row -->
+                    <div class="flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-sm font-semibold text-slate-600 mb-12">
+                        <span class="inline-flex items-center gap-2">
+                            <svg class="w-4 h-4 text-brand-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8" d="M5 13l4 4L19 7"></path></svg>
+                            No Monthly Retainers
+                        </span>
+                        <span class="hidden sm:inline text-slate-300">&bull;</span>
+                        <span class="inline-flex items-center gap-2">
+                            <svg class="w-4 h-4 text-brand-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8" d="M5 13l4 4L19 7"></path></svg>
+                            No Long-Term Lock-Ins
+                        </span>
+                        <span class="hidden sm:inline text-slate-300">&bull;</span>
+                        <span class="inline-flex items-center gap-2">
+                            <svg class="w-4 h-4 text-brand-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8" d="M5 13l4 4L19 7"></path></svg>
+                            100% Commission-Based
+                        </span>
+                    </div>
+
+                    <!-- Subtle Scroll-Down Chevron Indicator -->
+                    <div class="flex justify-center">
+                        <button type="button" data-navigate="home" data-scroll-target="how-it-works" aria-label="Scroll to How It Works" class="p-2 rounded-full text-slate-400 hover:text-brand-600 transition-colors animate-bounce cursor-pointer">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M19 9l-7 7-7-7"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. DARK SLATE VALUE / TRUST STRIP -->
+            <section id="trust-strip" class="bg-slate-900 text-white py-12 border-b border-slate-800 relative overflow-hidden">
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
-                        <!-- Left Hero Column: Copy & Dual CTAs -->
-                        <div class="lg:col-span-7 text-center lg:text-left">
-                            <!-- Top Pill Badge -->
-                            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-50 border border-brand-200/80 text-brand-700 text-xs sm:text-sm font-semibold mb-7 shadow-sm">
-                                <span class="relative flex h-2 w-2">
-                                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-500 opacity-75"></span>
-                                    <span class="relative inline-flex rounded-full h-2 w-2 bg-brand-600"></span>
-                                </span>
-                                Columbus, OH &amp; Nationwide &bull; $0 Upfront Retainers
-                            </div>
-
-                            <h1 class="text-4xl sm:text-5xl lg:text-[3.4rem] font-extrabold text-slate-900 tracking-tight leading-[1.1] mb-6">
-                                Marketing with <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-600 via-blue-500 to-brand-500">$0 Upfront Cost</span>. We only win when you win.
-                            </h1>
-
-                            <p class="text-lg md:text-xl text-slate-600 max-w-2xl mx-auto lg:mx-0 mb-9 leading-relaxed">
-                                A true performance-based partnership. We build your campaigns, run your ads, and manage your social media. We only get paid by commission if the campaign works.
+                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 text-center">
+                        <div class="reveal">
+                            <p class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+                                <span class="count-up" data-prefix="$" data-target="0" data-suffix="">$0</span>
                             </p>
-
-                            <!-- Dual CTA Buttons -->
-                            <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
-                                <a href="#contact" data-navigate="contact" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-gradient-to-r from-brand-600 via-brand-500 to-blue-500 bg-[length:200%_auto] bg-left hover:bg-right text-white px-8 py-4 rounded-xl font-bold text-base sm:text-lg transition-all duration-300 shadow-lg shadow-brand-600/25 hover:shadow-xl hover:shadow-brand-600/35 hover:-translate-y-0.5 cursor-pointer">
-                                    Get Started
-                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
-                                    </svg>
-                                </a>
-                                <a href="#how-it-works" data-navigate="home" data-scroll="how-it-works" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white text-slate-700 hover:text-brand-600 border border-slate-200 hover:border-brand-300 px-8 py-4 rounded-xl font-semibold text-base sm:text-lg transition-all duration-200 shadow-sm hover:shadow hover:bg-slate-50 cursor-pointer">
-                                    How It Works
-                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"></path>
-                                    </svg>
-                                </a>
-                            </div>
+                            <p class="text-xs sm:text-sm font-medium text-slate-400 mt-1.5">Upfront Retainer</p>
                         </div>
-
-                        <!-- Right Hero Column: Partnership Snapshot Dashboard Card -->
-                        <div class="lg:col-span-5">
-                            <div class="bg-white/95 backdrop-blur-md rounded-2xl border border-slate-200/90 shadow-xl shadow-slate-200/70 p-6 relative overflow-hidden">
-                                <!-- Card Header -->
-                                <div class="flex items-center justify-between gap-3 pb-4 border-b border-slate-100">
-                                    <div class="flex items-center gap-2.5">
-                                        <div class="w-8 h-8 rounded-lg bg-brand-50 text-brand-600 flex items-center justify-center">
-                                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
-                                            </svg>
-                                        </div>
-                                        <div>
-                                            <p class="text-sm font-bold text-slate-900">Partnership Snapshot</p>
-                                            <p class="text-xs text-slate-500">Active Performance Model</p>
-                                        </div>
-                                    </div>
-                                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-semibold border border-emerald-200/70">
-                                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-                                        Active
-                                    </span>
-                                </div>
-
-                                <!-- Upward-Trending SVG Growth Chart -->
-                                <div class="mt-5 bg-slate-50/90 rounded-xl p-4 border border-slate-100">
-                                    <div class="flex items-center justify-between mb-2">
-                                        <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Campaign Momentum</span>
-                                        <span class="text-xs font-bold text-brand-600 bg-brand-50 px-2 py-0.5 rounded-md">ROI-Focused</span>
-                                    </div>
-                                    <svg viewBox="0 0 320 105" class="w-full h-24 overflow-visible" aria-label="Upward campaign growth chart">
-                                        <defs>
-                                            <linearGradient id="heroChartFill" x1="0" y1="0" x2="0" y2="1">
-                                                <stop offset="0%" stop-color="#2563eb" stop-opacity="0.22" />
-                                                <stop offset="100%" stop-color="#2563eb" stop-opacity="0.0" />
-                                            </linearGradient>
-                                        </defs>
-                                        <line x1="0" y1="22" x2="320" y2="22" stroke="#e2e8f0" stroke-dasharray="4 4" stroke-width="1" />
-                                        <line x1="0" y1="56" x2="320" y2="56" stroke="#e2e8f0" stroke-dasharray="4 4" stroke-width="1" />
-                                        <line x1="0" y1="90" x2="320" y2="90" stroke="#e2e8f0" stroke-width="1" />
-                                        <path d="M 6 86 C 48 82, 72 68, 108 62 C 148 56, 178 42, 218 32 C 258 22, 282 14, 314 9 L 314 90 L 6 90 Z" fill="url(#heroChartFill)" />
-                                        <path d="M 6 86 C 48 82, 72 68, 108 62 C 148 56, 178 42, 218 32 C 258 22, 282 14, 314 9" fill="none" stroke="#2563eb" stroke-width="3" stroke-linecap="round" />
-                                        <circle cx="108" cy="62" r="4" fill="#ffffff" stroke="#2563eb" stroke-width="2.5" />
-                                        <circle cx="218" cy="32" r="4" fill="#ffffff" stroke="#2563eb" stroke-width="2.5" />
-                                        <circle cx="314" cy="9" r="5" fill="#2563eb" stroke="#dbeafe" stroke-width="4" />
-                                    </svg>
-                                </div>
-
-                                <!-- 3 Metric Chips -->
-                                <div class="mt-4 grid grid-cols-1 gap-2.5">
-                                    <div class="flex items-center justify-between p-3 rounded-xl bg-white border border-slate-200/80 shadow-sm">
-                                        <div class="flex items-center gap-3">
-                                            <div class="w-9 h-9 rounded-lg bg-brand-50 text-brand-600 flex items-center justify-center font-extrabold text-sm">$0</div>
-                                            <div>
-                                                <p class="text-sm font-bold text-slate-900">$0 Upfront</p>
-                                                <p class="text-xs text-slate-500">No monthly retainer fees</p>
-                                            </div>
-                                        </div>
-                                        <span class="text-xs font-semibold text-brand-600 bg-brand-50 px-2.5 py-1 rounded-lg">Zero Risk</span>
-                                    </div>
-                                    <div class="flex items-center justify-between p-3 rounded-xl bg-white border border-slate-200/80 shadow-sm">
-                                        <div class="flex items-center gap-3">
-                                            <div class="w-9 h-9 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center">
-                                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                                                </svg>
-                                            </div>
-                                            <div>
-                                                <p class="text-sm font-bold text-slate-900">100% Aligned</p>
-                                                <p class="text-xs text-slate-500">Commission-only partnership</p>
-                                            </div>
-                                        </div>
-                                        <span class="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-lg">Verified</span>
-                                    </div>
-                                    <div class="flex items-center justify-between p-3 rounded-xl bg-white border border-slate-200/80 shadow-sm">
-                                        <div class="flex items-center gap-3">
-                                            <div class="w-9 h-9 rounded-lg bg-slate-100 text-slate-700 flex items-center justify-center">
-                                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
-                                                </svg>
-                                            </div>
-                                            <div>
-                                                <p class="text-sm font-bold text-slate-900">Full-Funnel Execution</p>
-                                                <p class="text-xs text-slate-500">Ads, optimization &amp; social</p>
-                                            </div>
-                                        </div>
-                                        <span class="text-xs font-semibold text-slate-600 bg-slate-100 px-2.5 py-1 rounded-lg">End-to-End</span>
-                                    </div>
-                                </div>
-                            </div>
+                        <div class="reveal" style="transition-delay: 75ms;">
+                            <p class="text-3xl sm:text-4xl font-extrabold text-brand-400 tracking-tight">
+                                <span class="count-up" data-prefix="" data-target="100" data-suffix="%">100%</span>
+                            </p>
+                            <p class="text-xs sm:text-sm font-medium text-slate-400 mt-1.5">Performance-Aligned</p>
+                        </div>
+                        <div class="reveal" style="transition-delay: 150ms;">
+                            <p class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+                                <span class="count-up" data-prefix="" data-target="3" data-suffix="-in-1">3-in-1</span>
+                            </p>
+                            <p class="text-xs sm:text-sm font-medium text-slate-400 mt-1.5">Ads, Media &amp; Socials</p>
+                        </div>
+                        <div class="reveal" style="transition-delay: 225ms;">
+                            <p class="text-3xl sm:text-4xl font-extrabold text-blue-400 tracking-tight">
+                                <span class="count-up" data-prefix="" data-target="24" data-suffix="hr">24hr</span>
+                            </p>
+                            <p class="text-xs sm:text-sm font-medium text-slate-400 mt-1.5">Rapid Response Time</p>
                         </div>
                     </div>
                 </div>
             </section>
 
-            <!-- Dark Slate Trust / Value Strip -->
-            <section class="bg-slate-900 text-white py-8 border-b border-slate-800">
+            <!-- 3. SCROLL-SCRUBBED 3-STEP PROCESS SECTION -->
+            <section id="how-it-works" class="py-24 bg-[#f8fafc] relative overflow-hidden">
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                        <div class="flex items-center gap-3.5">
-                            <div class="w-10 h-10 rounded-xl bg-brand-600/20 border border-brand-500/30 text-brand-400 flex items-center justify-center flex-shrink-0">
-                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                                </svg>
-                            </div>
-                            <span class="text-sm font-semibold text-slate-100">$0 Upfront Fees</span>
-                        </div>
-                        <div class="flex items-center gap-3.5">
-                            <div class="w-10 h-10 rounded-xl bg-brand-600/20 border border-brand-500/30 text-brand-400 flex items-center justify-center flex-shrink-0">
-                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                                </svg>
-                            </div>
-                            <span class="text-sm font-semibold text-slate-100">Commission-Only Alignment</span>
-                        </div>
-                        <div class="flex items-center gap-3.5">
-                            <div class="w-10 h-10 rounded-xl bg-brand-600/20 border border-brand-500/30 text-brand-400 flex items-center justify-center flex-shrink-0">
-                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
-                                </svg>
-                            </div>
-                            <span class="text-sm font-semibold text-slate-100">Full Creative &amp; Ad Execution</span>
-                        </div>
-                        <div class="flex items-center gap-3.5">
-                            <div class="w-10 h-10 rounded-xl bg-brand-600/20 border border-brand-500/30 text-brand-400 flex items-center justify-center flex-shrink-0">
-                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
-                                </svg>
-                            </div>
-                            <span class="text-sm font-semibold text-slate-100">Local On-Site + Nationwide Remote</span>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- How It Works Section (#how-it-works) -->
-            <section id="how-it-works" class="py-24 bg-slate-50 scroll-mt-20">
-                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <div class="text-center max-w-3xl mx-auto mb-16">
-                        <span class="text-brand-600 font-bold text-xs uppercase tracking-widest">How It Works</span>
-                        <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 mt-2 mb-4">A Highly Involved Process</h2>
-                        <p class="text-lg text-slate-600">
+                    <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+                        <span class="inline-block px-3.5 py-1 rounded-full bg-brand-50 text-brand-700 text-xs font-bold uppercase tracking-wider border border-brand-200/70 mb-4">
+                            How It Works
+                        </span>
+                        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mb-4">
+                            A Highly Involved Process
+                        </h2>
+                        <p class="text-lg text-slate-600 leading-relaxed">
                             We don't just give you advice and walk away. We partner with you to execute every step of the marketing funnel.
                         </p>
                     </div>
 
-                    <!-- 3 Upgraded Process Cards with Desktop Connecting Line -->
-                    <div class="relative grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-10 mb-16">
-                        <div class="hidden md:block absolute top-14 left-[18%] right-[18%] border-t-2 border-dashed border-brand-200 z-0 pointer-events-none"></div>
-
-                        <!-- Step 1: Ad Creation -->
-                        <div class="group relative z-10 bg-white p-8 rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-xl hover:border-brand-300 hover:-translate-y-1.5 transition-all duration-300 flex flex-col">
-                            <div class="flex items-center justify-between mb-6">
-                                <div class="w-14 h-14 rounded-2xl bg-brand-50 text-brand-600 group-hover:bg-brand-600 group-hover:text-white flex items-center justify-center transition-colors duration-300 shadow-sm">
-                                    <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
-                                    </svg>
-                                </div>
-                                <span class="text-sm font-extrabold text-brand-600 bg-brand-50 px-3 py-1 rounded-full">Step 01</span>
-                            </div>
-                            <h3 class="text-xl font-bold text-slate-900 mb-3">Ad Creation</h3>
-                            <p class="text-slate-600 leading-relaxed text-sm sm:text-base mb-6 flex-grow">
-                                We work directly with you to design, script, and create compelling advertisements tailored to your specific audience.
-                            </p>
-                            <div class="flex flex-wrap gap-2 pt-4 border-t border-slate-100">
-                                <span class="text-xs font-semibold px-2.5 py-1 rounded-md bg-slate-100 text-slate-600">Scripting</span>
-                                <span class="text-xs font-semibold px-2.5 py-1 rounded-md bg-slate-100 text-slate-600">Filming &amp; Design</span>
-                                <span class="text-xs font-semibold px-2.5 py-1 rounded-md bg-brand-50 text-brand-700">Audience Targeting</span>
-                            </div>
+                    <!-- Scrubbed Timeline Container -->
+                    <div class="relative">
+                        <!-- Desktop Horizontal Rail -->
+                        <div class="hidden md:block absolute top-11 left-[16%] right-[16%] h-1.5 bg-slate-200 rounded-full overflow-hidden z-0">
+                            <div id="process-line-desktop" class="h-full w-0 bg-gradient-to-r from-brand-600 via-blue-500 to-cyan-400 rounded-full transition-[width] duration-75"></div>
                         </div>
 
-                        <!-- Step 2: Campaign Management -->
-                        <div class="group relative z-10 bg-white p-8 rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-xl hover:border-brand-300 hover:-translate-y-1.5 transition-all duration-300 flex flex-col">
-                            <div class="flex items-center justify-between mb-6">
-                                <div class="w-14 h-14 rounded-2xl bg-brand-50 text-brand-600 group-hover:bg-brand-600 group-hover:text-white flex items-center justify-center transition-colors duration-300 shadow-sm">
-                                    <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
-                                    </svg>
-                                </div>
-                                <span class="text-sm font-extrabold text-brand-600 bg-brand-50 px-3 py-1 rounded-full">Step 02</span>
-                            </div>
-                            <h3 class="text-xl font-bold text-slate-900 mb-3">Campaign Management</h3>
-                            <p class="text-slate-600 leading-relaxed text-sm sm:text-base mb-6 flex-grow">
-                                We run the advertisements on your behalf, continuously optimizing for performance to ensure maximum return on investment.
-                            </p>
-                            <div class="flex flex-wrap gap-2 pt-4 border-t border-slate-100">
-                                <span class="text-xs font-semibold px-2.5 py-1 rounded-md bg-slate-100 text-slate-600">Ad Buying</span>
-                                <span class="text-xs font-semibold px-2.5 py-1 rounded-md bg-slate-100 text-slate-600">A/B Testing</span>
-                                <span class="text-xs font-semibold px-2.5 py-1 rounded-md bg-brand-50 text-brand-700">ROI Tracking</span>
-                            </div>
+                        <!-- Mobile Vertical Rail -->
+                        <div class="md:hidden absolute top-10 bottom-10 left-8 w-1 bg-slate-200 rounded-full overflow-hidden z-0">
+                            <div id="process-line-mobile" class="w-full h-0 bg-gradient-to-b from-brand-600 via-blue-500 to-cyan-400 rounded-full transition-[height] duration-75"></div>
                         </div>
 
-                        <!-- Step 3: Social Media Management -->
-                        <div class="group relative z-10 bg-white p-8 rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-xl hover:border-brand-300 hover:-translate-y-1.5 transition-all duration-300 flex flex-col">
-                            <div class="flex items-center justify-between mb-6">
-                                <div class="w-14 h-14 rounded-2xl bg-brand-50 text-brand-600 group-hover:bg-brand-600 group-hover:text-white flex items-center justify-center transition-colors duration-300 shadow-sm">
-                                    <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 8h10M7 12h4m1 8l-4-4H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-3l-4 4z"></path>
-                                    </svg>
-                                </div>
-                                <span class="text-sm font-extrabold text-brand-600 bg-brand-50 px-3 py-1 rounded-full">Step 03</span>
-                            </div>
-                            <h3 class="text-xl font-bold text-slate-900 mb-3">Social Media Management</h3>
-                            <p class="text-slate-600 leading-relaxed text-sm sm:text-base mb-6 flex-grow">
-                                Beyond just ads, we actively manage and grow your social media pages to build a lasting organic presence for your brand.
-                            </p>
-                            <div class="flex flex-wrap gap-2 pt-4 border-t border-slate-100">
-                                <span class="text-xs font-semibold px-2.5 py-1 rounded-md bg-slate-100 text-slate-600">Content Calendar</span>
-                                <span class="text-xs font-semibold px-2.5 py-1 rounded-md bg-brand-50 text-brand-700">Organic Growth</span>
-                                <span class="text-xs font-semibold px-2.5 py-1 rounded-md bg-slate-100 text-slate-600">Community</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Service Area Split Card -->
-                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-                        <div class="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-slate-200">
-                            <!-- Columbus, Ohio -->
-                            <div class="p-7 sm:p-9 bg-gradient-to-br from-brand-50/60 via-white to-white">
-                                <div class="flex items-start gap-4">
-                                    <div class="w-12 h-12 rounded-xl bg-brand-600 text-white flex items-center justify-center flex-shrink-0 shadow-md shadow-brand-600/20">
-                                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 relative z-10">
+                            <!-- Step 1 -->
+                            <div class="process-step-card reveal bg-white rounded-2xl p-8 border border-slate-200/90 shadow-sm flex flex-col">
+                                <div class="flex items-center justify-between mb-6">
+                                    <div class="step-number-badge w-14 h-14 rounded-2xl bg-brand-50 text-brand-600 border border-brand-100 flex items-center justify-center font-extrabold text-xl transition-all duration-300">
+                                        1
+                                    </div>
+                                    <div class="w-11 h-11 rounded-xl bg-slate-50 text-slate-600 flex items-center justify-center border border-slate-100">
+                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
                                         </svg>
                                     </div>
-                                    <div>
-                                        <span class="inline-block text-xs font-bold uppercase tracking-wider text-brand-600 mb-1">Local Service Area</span>
-                                        <h3 class="text-lg sm:text-xl font-bold text-slate-900 mb-2">Columbus, Ohio Area</h3>
-                                        <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
-                                            Full-service partnership including <strong>on-site advertisement creation &amp; filming</strong>, complete paid ad management, and ongoing social media management.
-                                        </p>
-                                    </div>
+                                </div>
+                                <h3 class="text-xl font-bold text-slate-900 mb-3">Ad Creation</h3>
+                                <p class="text-slate-600 leading-relaxed mb-6 flex-grow">
+                                    We work directly with you to design, script, and create compelling advertisements tailored to your specific audience.
+                                </p>
+                                <div class="flex flex-wrap gap-2 pt-4 border-t border-slate-100">
+                                    <span class="px-2.5 py-1 rounded-full bg-brand-50 text-brand-700 text-xs font-semibold">Scripting &amp; Filming</span>
+                                    <span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold">Creative Design</span>
                                 </div>
                             </div>
 
-                            <!-- Nationwide / Outside Columbus -->
-                            <div class="p-7 sm:p-9">
-                                <div class="flex items-start gap-4">
-                                    <div class="w-12 h-12 rounded-xl bg-slate-900 text-white flex items-center justify-center flex-shrink-0 shadow-md">
-                                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            <!-- Step 2 -->
+                            <div class="process-step-card reveal bg-white rounded-2xl p-8 border border-slate-200/90 shadow-sm flex flex-col" style="transition-delay: 100ms;">
+                                <div class="flex items-center justify-between mb-6">
+                                    <div class="step-number-badge w-14 h-14 rounded-2xl bg-brand-50 text-brand-600 border border-brand-100 flex items-center justify-center font-extrabold text-xl transition-all duration-300">
+                                        2
+                                    </div>
+                                    <div class="w-11 h-11 rounded-xl bg-slate-50 text-slate-600 flex items-center justify-center border border-slate-100">
+                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
                                         </svg>
                                     </div>
-                                    <div>
-                                        <span class="inline-block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Remote Partnerships</span>
-                                        <h3 class="text-lg sm:text-xl font-bold text-slate-900 mb-2">Nationwide / Outside Columbus</h3>
-                                        <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
-                                            Full remote ad campaign management and complete social media management. We run everything seamlessly remotely (no travel for on-site content creation).
-                                        </p>
+                                </div>
+                                <h3 class="text-xl font-bold text-slate-900 mb-3">Campaign Management</h3>
+                                <p class="text-slate-600 leading-relaxed mb-6 flex-grow">
+                                    We run the advertisements on your behalf, continuously optimizing for performance to ensure maximum return on investment.
+                                </p>
+                                <div class="flex flex-wrap gap-2 pt-4 border-t border-slate-100">
+                                    <span class="px-2.5 py-1 rounded-full bg-brand-50 text-brand-700 text-xs font-semibold">Media Buying</span>
+                                    <span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold">A/B Testing</span>
+                                </div>
+                            </div>
+
+                            <!-- Step 3 -->
+                            <div class="process-step-card reveal bg-white rounded-2xl p-8 border border-slate-200/90 shadow-sm flex flex-col" style="transition-delay: 200ms;">
+                                <div class="flex items-center justify-between mb-6">
+                                    <div class="step-number-badge w-14 h-14 rounded-2xl bg-brand-50 text-brand-600 border border-brand-100 flex items-center justify-center font-extrabold text-xl transition-all duration-300">
+                                        3
                                     </div>
+                                    <div class="w-11 h-11 rounded-xl bg-slate-50 text-slate-600 flex items-center justify-center border border-slate-100">
+                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a1.994 1.994 0 01-1.414-.586m0 0L11 14h4a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2v4l.586-.586z"></path>
+                                        </svg>
+                                    </div>
+                                </div>
+                                <h3 class="text-xl font-bold text-slate-900 mb-3">Social Media Management</h3>
+                                <p class="text-slate-600 leading-relaxed mb-6 flex-grow">
+                                    Beyond just ads, we actively manage and grow your social media pages to build a lasting organic presence for your brand.
+                                </p>
+                                <div class="flex flex-wrap gap-2 pt-4 border-t border-slate-100">
+                                    <span class="px-2.5 py-1 rounded-full bg-brand-50 text-brand-700 text-xs font-semibold">Content Calendar</span>
+                                    <span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold">Community Growth</span>
                                 </div>
                             </div>
                         </div>
@@ -499,85 +592,312 @@
                 </div>
             </section>
 
-            <!-- Side-by-Side Comparison Section -->
-            <section class="py-24 bg-white border-y border-slate-200/80">
+            <!-- 4. COLUMBUS VS. NATIONWIDE SERVICE AREA SPLIT CARD -->
+            <section class="py-16 bg-white border-y border-slate-200/80">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <!-- Columbus, Ohio Metro -->
+                        <div class="reveal-left bg-[#f8fafc] rounded-2xl p-8 border border-brand-200/80 shadow-sm hover:shadow-md transition-shadow">
+                            <div class="flex items-center gap-4 mb-5">
+                                <div class="relative w-12 h-12 rounded-2xl bg-brand-50 text-brand-600 flex items-center justify-center flex-shrink-0 border border-brand-100">
+                                    <span class="animate-ping absolute inline-flex h-8 w-8 rounded-full bg-brand-400 opacity-30"></span>
+                                    <svg class="w-6 h-6 relative z-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <span class="text-xs font-bold uppercase tracking-wider text-brand-600">Full On-Site + Digital</span>
+                                    <h3 class="text-xl font-extrabold text-slate-900">Columbus, Ohio Metro</h3>
+                                </div>
+                            </div>
+                            <p class="text-slate-600 leading-relaxed mb-5">
+                                Businesses in the Columbus, Ohio area receive our full suite of services, including <strong>on-site advertisement filming &amp; content creation</strong> at your location, plus complete ad management and social media management.
+                            </p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1 rounded-full bg-brand-50 text-brand-700 text-xs font-semibold border border-brand-100">On-Site Ad Creation</span>
+                                <span class="px-3 py-1 rounded-full bg-brand-50 text-brand-700 text-xs font-semibold border border-brand-100">Ad Management</span>
+                                <span class="px-3 py-1 rounded-full bg-brand-50 text-brand-700 text-xs font-semibold border border-brand-100">Social Media</span>
+                            </div>
+                        </div>
+
+                        <!-- Nationwide Remote -->
+                        <div class="reveal-right bg-[#f8fafc] rounded-2xl p-8 border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
+                            <div class="flex items-center gap-4 mb-5">
+                                <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-700 flex items-center justify-center flex-shrink-0 border border-slate-200/80">
+                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Digital Execution</span>
+                                    <h3 class="text-xl font-extrabold text-slate-900">Nationwide Remote</h3>
+                                </div>
+                            </div>
+                            <p class="text-slate-600 leading-relaxed mb-5">
+                                Located outside of Columbus? We provide full <strong>ad campaign creation, ad running &amp; optimization, and social media management</strong> remotely. Please note we do not travel outside Columbus for on-site filming.
+                            </p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1 rounded-full bg-slate-200/70 text-slate-700 text-xs font-semibold">Remote Ad Management</span>
+                                <span class="px-3 py-1 rounded-full bg-slate-200/70 text-slate-700 text-xs font-semibold">Social Media Growth</span>
+                                <span class="px-3 py-1 rounded-full bg-amber-50 text-amber-800 text-xs font-semibold border border-amber-200/80">No On-Site Travel</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 5. UPGRADED INTERACTIVE AGENCY COST & ROI RISK CALCULATOR -->
+            <section id="calculator" class="py-24 bg-[#f8fafc]">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="reveal-scale bg-slate-900 text-white rounded-3xl p-6 sm:p-8 lg:p-10 shadow-2xl border border-slate-800">
+                        <!-- Header & Quick Scenario Presets -->
+                        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-slate-800">
+                            <div class="max-w-2xl">
+                                <span class="inline-block px-3 py-1 rounded-full bg-brand-500/15 text-brand-300 border border-brand-500/30 text-xs font-bold uppercase tracking-wider mb-3">
+                                    Interactive Agency Cost &amp; ROI Risk Calculator
+                                </span>
+                                <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+                                    Traditional Retainer Agency vs. NextUp
+                                </h2>
+                                <p class="text-slate-400 text-sm sm:text-base mt-2 leading-relaxed">
+                                    Adjust the sliders or test a preset scenario&mdash;including a 0-sale worst case&mdash;to see how commission-only marketing eliminates downside risk.
+                                </p>
+                            </div>
+
+                            <!-- 3 Quick Scenario Presets -->
+                            <div class="flex flex-wrap gap-2">
+                                <button type="button" data-preset="worst" class="preset-btn px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-700 bg-slate-800/80 text-slate-300 hover:text-white hover:border-slate-500 transition-all cursor-pointer">
+                                    Worst Case (0 Sales)
+                                </button>
+                                <button type="button" data-preset="steady" class="preset-btn is-active px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-700 bg-slate-800/80 text-slate-300 hover:text-white hover:border-slate-500 transition-all cursor-pointer">
+                                    Steady Growth
+                                </button>
+                                <button type="button" data-preset="scaling" class="preset-btn px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-700 bg-slate-800/80 text-slate-300 hover:text-white hover:border-slate-500 transition-all cursor-pointer">
+                                    Strong Scaling
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Two-Column Calculator Body -->
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 pt-8">
+                            <!-- Left Column: Controls -->
+                            <div class="lg:col-span-5 space-y-5">
+                                <!-- Contract Length Toggle -->
+                                <div class="bg-slate-800/60 rounded-2xl p-4 border border-slate-700/70">
+                                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Contract Length</label>
+                                    <div class="grid grid-cols-3 gap-2 bg-slate-950/80 p-1 rounded-xl border border-slate-800">
+                                        <button type="button" data-months="3" class="term-btn py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-300 hover:text-white transition-all cursor-pointer">3 Months</button>
+                                        <button type="button" data-months="6" class="term-btn is-active py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-300 hover:text-white transition-all cursor-pointer">6 Months</button>
+                                        <button type="button" data-months="12" class="term-btn py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-300 hover:text-white transition-all cursor-pointer">12 Months</button>
+                                    </div>
+                                </div>
+
+                                <!-- Slider 1: Traditional Agency Monthly Retainer -->
+                                <div class="bg-slate-800/60 rounded-2xl p-4 border border-slate-700/70">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <label for="calc-retainer" class="text-xs sm:text-sm font-semibold text-slate-200">Traditional Agency Monthly Retainer</label>
+                                        <span id="calc-retainer-val" class="text-sm sm:text-base font-extrabold text-brand-400">$2,500 / mo</span>
+                                    </div>
+                                    <input type="range" id="calc-retainer" min="500" max="10000" step="250" value="2500" class="brand-slider w-full" aria-label="Traditional agency monthly retainer">
+                                    <div class="flex justify-between text-[11px] text-slate-500 font-medium mt-1.5">
+                                        <span>$500/mo</span>
+                                        <span>$10,000/mo</span>
+                                    </div>
+                                </div>
+
+                                <!-- Slider 2: Average Customer / Sale Value -->
+                                <div class="bg-slate-800/60 rounded-2xl p-4 border border-slate-700/70">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <label for="calc-sale" class="text-xs sm:text-sm font-semibold text-slate-200">Average Customer / Sale Value</label>
+                                        <span id="calc-sale-val" class="text-sm sm:text-base font-extrabold text-brand-400">$400</span>
+                                    </div>
+                                    <input type="range" id="calc-sale" min="50" max="5000" step="50" value="400" class="brand-slider w-full" aria-label="Average customer or sale value">
+                                    <div class="flex justify-between text-[11px] text-slate-500 font-medium mt-1.5">
+                                        <span>$50</span>
+                                        <span>$5,000</span>
+                                    </div>
+                                </div>
+
+                                <!-- Slider 3: Expected New Customers / Month -->
+                                <div class="bg-slate-800/60 rounded-2xl p-4 border border-slate-700/70">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <label for="calc-customers" class="text-xs sm:text-sm font-semibold text-slate-200">Expected New Customers / Month</label>
+                                        <span id="calc-customers-val" class="text-sm sm:text-base font-extrabold text-brand-400">12 / mo</span>
+                                    </div>
+                                    <input type="range" id="calc-customers" min="0" max="50" step="1" value="12" class="brand-slider w-full" aria-label="Expected new customers per month">
+                                    <div class="flex justify-between text-[11px] text-slate-500 font-medium mt-1.5">
+                                        <span>0 (Worst Case)</span>
+                                        <span>50 / mo</span>
+                                    </div>
+                                </div>
+
+                                <!-- Static NextUp Commission Assumption Badge -->
+                                <div class="flex items-center justify-between bg-brand-900/30 border border-brand-500/30 rounded-2xl px-4 py-3">
+                                    <span class="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-brand-200">
+                                        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                                        Flat 10% Commission &bull; $0 Upfront
+                                    </span>
+                                    <span class="text-[11px] font-semibold text-brand-300/90">You Keep 90%</span>
+                                </div>
+                            </div>
+
+                            <!-- Right Column: 3 KPI Cards + Live SVG Chart -->
+                            <div class="lg:col-span-7 flex flex-col gap-5">
+                                <!-- 3 Live KPI Cards -->
+                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                                    <div class="bg-slate-800/70 rounded-2xl p-4 border border-slate-700/70">
+                                        <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Upfront Retainer Risk Saved</p>
+                                        <div class="mt-2 flex items-baseline gap-2">
+                                            <span id="kpi-trad-risk" class="text-xl font-extrabold text-rose-400">$15,000</span>
+                                            <span class="text-xs text-slate-400">vs.</span>
+                                            <span class="text-xl font-extrabold text-emerald-400">$0</span>
+                                        </div>
+                                        <p class="text-[11px] text-slate-400 mt-1">Traditional vs. NextUp</p>
+                                    </div>
+
+                                    <div class="bg-slate-800/70 rounded-2xl p-4 border border-slate-700/70">
+                                        <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Break-Even Customers / Mo</p>
+                                        <div class="mt-2 flex items-baseline gap-2">
+                                            <span id="kpi-breakeven" class="text-xl font-extrabold text-white">7</span>
+                                            <span class="text-xs text-slate-400">vs.</span>
+                                            <span class="text-xl font-extrabold text-brand-400">0</span>
+                                        </div>
+                                        <p class="text-[11px] text-emerald-400/90 mt-1">NextUp: Profitable from Sale #1</p>
+                                    </div>
+
+                                    <div class="bg-slate-800/70 rounded-2xl p-4 border border-slate-700/70">
+                                        <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Projected Gross Revenue</p>
+                                        <p id="kpi-gross-rev" class="text-xl font-extrabold text-white mt-2">$24,000</p>
+                                        <p id="kpi-net-compare" class="text-[11px] text-slate-300 mt-1">NextUp Net: <span class="text-brand-300 font-bold">$20,400</span></p>
+                                    </div>
+                                </div>
+
+                                <!-- Live Cumulative Net Return SVG Chart -->
+                                <div class="bg-slate-950/80 rounded-2xl p-4 sm:p-5 border border-slate-800 flex-grow flex flex-col justify-between">
+                                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                                        <div>
+                                            <p class="text-sm font-bold text-white">Cumulative Net Return (After Agency Fees)</p>
+                                            <p class="text-xs text-slate-400">Month 0 through Month <span id="chart-months-label">6</span></p>
+                                        </div>
+                                        <div class="flex items-center gap-4 text-xs font-semibold">
+                                            <span class="inline-flex items-center gap-1.5 text-brand-300">
+                                                <span class="w-3 h-0.5 bg-brand-500 inline-block rounded"></span>
+                                                NextUp Net
+                                            </span>
+                                            <span class="inline-flex items-center gap-1.5 text-slate-300">
+                                                <span id="legend-trad-swatch" class="w-3 h-0.5 bg-slate-400 inline-block"></span>
+                                                Traditional Net
+                                            </span>
+                                        </div>
+                                    </div>
+
+                                    <svg id="roi-svg-chart" viewBox="0 0 560 220" class="w-full h-52 sm:h-56 overflow-visible" role="img" aria-label="Cumulative net return comparison chart"></svg>
+                                </div>
+
+                                <!-- Net Profit Comparison Mini Strip -->
+                                <div class="grid grid-cols-2 gap-4">
+                                    <div class="bg-slate-800/60 rounded-xl p-3.5 border border-slate-700/70 flex items-center justify-between">
+                                        <span class="text-xs font-semibold text-slate-400">Traditional Net Profit</span>
+                                        <span id="summary-trad-net" class="text-sm sm:text-base font-extrabold text-white">$9,000</span>
+                                    </div>
+                                    <div class="bg-brand-900/35 rounded-xl p-3.5 border border-brand-500/40 flex items-center justify-between">
+                                        <span class="text-xs font-semibold text-brand-200">NextUp Net Profit</span>
+                                        <span id="summary-nextup-net" class="text-sm sm:text-base font-extrabold text-brand-300">$20,400</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Dynamic Takeaway Banner -->
+                        <div class="mt-8 pt-6 border-t border-slate-800 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                            <p id="calc-takeaway" class="text-sm sm:text-base font-medium text-slate-200 leading-relaxed">
+                                With <strong class="text-emerald-400">$0 upfront risk</strong>, you keep <strong class="text-white">$20,400</strong> after commission over 6 months without ever going negative.
+                            </p>
+                            <button type="button" data-navigate="contact" class="flex-shrink-0 inline-flex items-center justify-center gap-2 bg-gradient-to-r from-brand-600 to-blue-500 hover:from-brand-500 hover:to-blue-400 text-white px-6 py-3 rounded-xl text-sm font-bold shadow-lg shadow-brand-600/30 transition-all hover:-translate-y-0.5 cursor-pointer">
+                                Lock In $0 Upfront Risk
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg>
+                            </button>
+                        </div>
+                        <p class="mt-3 text-[11px] text-slate-500">
+                            * Illustrative comparison of agency fees only (excludes optional ad spend and business COGS). Commission terms are tailored to each partner.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 6. SIDE-BY-SIDE COMPARISON: TRADITIONAL AGENCIES VS. NEXTUP -->
+            <section class="py-24 bg-white border-t border-slate-200/80">
                 <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <div class="text-center max-w-3xl mx-auto mb-16">
-                        <span class="text-brand-600 font-bold text-xs uppercase tracking-widest">Why NextUp</span>
-                        <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 mt-2 mb-4">Traditional Agencies vs. The NextUp Model</h2>
+                    <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+                        <span class="inline-block px-3.5 py-1 rounded-full bg-brand-50 text-brand-700 text-xs font-bold uppercase tracking-wider border border-brand-200/70 mb-4">
+                            Why Switch?
+                        </span>
+                        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mb-4">
+                            Traditional Agencies vs. The NextUp Model
+                        </h2>
                         <p class="text-lg text-slate-600">
-                            Stop paying hefty retainers before seeing a single result. Our model puts skin in the game from day one.
+                            Most agencies get paid the same whether your ads succeed or flop. We flipped the script.
                         </p>
                     </div>
 
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
-                        <!-- Traditional Agencies -->
-                        <div class="bg-slate-50 rounded-2xl p-8 sm:p-10 border border-slate-200 flex flex-col">
-                            <div class="mb-6">
-                                <span class="text-xs font-bold uppercase tracking-wider text-slate-400">The Old Way</span>
-                                <h3 class="text-2xl font-bold text-slate-700 mt-1">Traditional Agencies</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <!-- Traditional Agency -->
+                        <div class="reveal-left bg-[#f8fafc] rounded-2xl p-8 border border-slate-200">
+                            <div class="flex items-center justify-between mb-6 pb-4 border-b border-slate-200">
+                                <h3 class="text-xl font-extrabold text-slate-700">Traditional Agencies</h3>
+                                <span class="px-3 py-1 rounded-full bg-slate-200 text-slate-600 text-xs font-bold">High Upfront Risk</span>
                             </div>
-                            <ul class="space-y-4 text-slate-600 flex-grow">
+                            <ul class="space-y-4 text-slate-600">
                                 <li class="flex items-start gap-3">
-                                    <span class="mt-0.5 w-5 h-5 rounded-full bg-red-100 text-red-500 flex items-center justify-center flex-shrink-0">
-                                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"></path></svg>
-                                    </span>
-                                    <span><strong>Upfront monthly retainers</strong> before a single ad goes live</span>
+                                    <svg class="w-5 h-5 text-rose-500 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"></path></svg>
+                                    <span><strong>Heavy Monthly Retainers:</strong> $1,500&ndash;$5,000+/mo billed before a single lead comes in.</span>
                                 </li>
                                 <li class="flex items-start gap-3">
-                                    <span class="mt-0.5 w-5 h-5 rounded-full bg-red-100 text-red-500 flex items-center justify-center flex-shrink-0">
-                                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"></path></svg>
-                                    </span>
-                                    <span><strong>Locked-in long-term contracts</strong> that drain small business budgets</span>
+                                    <svg class="w-5 h-5 text-rose-500 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"></path></svg>
+                                    <span><strong>Long-Term Lock-Ins:</strong> 6 to 12-month contracts that keep charging even if results stall.</span>
                                 </li>
                                 <li class="flex items-start gap-3">
-                                    <span class="mt-0.5 w-5 h-5 rounded-full bg-red-100 text-red-500 flex items-center justify-center flex-shrink-0">
-                                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"></path></svg>
-                                    </span>
-                                    <span><strong>Misaligned incentives</strong> &mdash; they get paid whether ads work or not</span>
+                                    <svg class="w-5 h-5 text-rose-500 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"></path></svg>
+                                    <span><strong>Misaligned Incentives:</strong> They get paid regardless of whether your campaign is profitable.</span>
                                 </li>
                                 <li class="flex items-start gap-3">
-                                    <span class="mt-0.5 w-5 h-5 rounded-full bg-red-100 text-red-500 flex items-center justify-center flex-shrink-0">
-                                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"></path></svg>
-                                    </span>
-                                    <span>Hands-off advice without rolling up their sleeves</span>
+                                    <svg class="w-5 h-5 text-rose-500 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"></path></svg>
+                                    <span><strong>Extra Creative Fees:</strong> Ad filming, scripting, and social management often cost extra.</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <svg class="w-5 h-5 text-rose-500 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"></path></svg>
+                                    <span><strong>You Bear 100% of the Risk:</strong> If ads underperform, your cash is already gone.</span>
                                 </li>
                             </ul>
                         </div>
 
                         <!-- The NextUp Model -->
-                        <div class="bg-white rounded-2xl p-8 sm:p-10 border-2 border-brand-600 shadow-xl shadow-brand-600/10 relative flex flex-col">
-                            <div class="absolute -top-3.5 right-6 bg-gradient-to-r from-brand-600 to-blue-500 text-white text-xs font-bold uppercase tracking-wider px-3.5 py-1 rounded-full shadow-md">
-                                Zero Risk
+                        <div class="reveal-right bg-gradient-to-b from-brand-50/70 to-white rounded-2xl p-8 border-2 border-brand-500/40 shadow-xl shadow-brand-600/10">
+                            <div class="flex items-center justify-between mb-6 pb-4 border-b border-brand-100">
+                                <h3 class="text-xl font-extrabold text-slate-900">The NextUp Model</h3>
+                                <span class="px-3 py-1 rounded-full bg-brand-600 text-white text-xs font-bold">Zero Downside Risk</span>
                             </div>
-                            <div class="mb-6">
-                                <span class="text-xs font-bold uppercase tracking-wider text-brand-600">Performance Partnership</span>
-                                <h3 class="text-2xl font-extrabold text-slate-900 mt-1">The NextUp Model</h3>
-                            </div>
-                            <ul class="space-y-4 text-slate-700 flex-grow">
+                            <ul class="space-y-4 text-slate-700">
                                 <li class="flex items-start gap-3">
-                                    <span class="mt-0.5 w-5 h-5 rounded-full bg-brand-100 text-brand-600 flex items-center justify-center flex-shrink-0">
-                                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
-                                    </span>
-                                    <span><strong>$0 upfront cost</strong> &mdash; eliminate traditional agency risk</span>
+                                    <svg class="w-5 h-5 text-brand-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8" d="M5 13l4 4L19 7"></path></svg>
+                                    <span><strong>$0 Upfront Cost:</strong> No monthly agency retainers draining your bank account.</span>
                                 </li>
                                 <li class="flex items-start gap-3">
-                                    <span class="mt-0.5 w-5 h-5 rounded-full bg-brand-100 text-brand-600 flex items-center justify-center flex-shrink-0">
-                                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
-                                    </span>
-                                    <span><strong>Commission-only alignment</strong> &mdash; we only win when you win</span>
+                                    <svg class="w-5 h-5 text-brand-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8" d="M5 13l4 4L19 7"></path></svg>
+                                    <span><strong>Flexible Partnership:</strong> Built on results, not trapping you in rigid retainers.</span>
                                 </li>
                                 <li class="flex items-start gap-3">
-                                    <span class="mt-0.5 w-5 h-5 rounded-full bg-brand-100 text-brand-600 flex items-center justify-center flex-shrink-0">
-                                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
-                                    </span>
-                                    <span><strong>Hands-on execution</strong> across ad creation, buying, and social media</span>
+                                    <svg class="w-5 h-5 text-brand-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8" d="M5 13l4 4L19 7"></path></svg>
+                                    <span><strong>100% Aligned Incentives:</strong> We only get paid by commission when your campaign wins.</span>
                                 </li>
                                 <li class="flex items-start gap-3">
-                                    <span class="mt-0.5 w-5 h-5 rounded-full bg-brand-100 text-brand-600 flex items-center justify-center flex-shrink-0">
-                                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
-                                    </span>
-                                    <span><strong>Built for small businesses</strong> ready to scale affordably</span>
+                                    <svg class="w-5 h-5 text-brand-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8" d="M5 13l4 4L19 7"></path></svg>
+                                    <span><strong>Full-Funnel Execution:</strong> Ad creation, campaign management, and social growth included.</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <svg class="w-5 h-5 text-brand-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8" d="M5 13l4 4L19 7"></path></svg>
+                                    <span><strong>Protected Downside:</strong> If a campaign doesn't produce, you don't pay us a dime.</span>
                                 </li>
                             </ul>
                         </div>
@@ -585,79 +905,85 @@
                 </div>
             </section>
 
-            <!-- Interactive FAQ Accordion (4 Questions) -->
-            <section class="py-24 bg-slate-50">
+            <!-- 7. INTERACTIVE 4-QUESTION FAQ ACCORDION -->
+            <section class="py-24 bg-[#f8fafc] border-t border-slate-200/80">
                 <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <div class="text-center mb-14">
-                        <span class="text-brand-600 font-bold text-xs uppercase tracking-widest">FAQ</span>
-                        <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 mt-2 mb-4">Common Questions</h2>
-                        <p class="text-slate-600">Straightforward answers about how our performance-based model works.</p>
+                    <div class="text-center mb-14 reveal">
+                        <span class="inline-block px-3.5 py-1 rounded-full bg-brand-50 text-brand-700 text-xs font-bold uppercase tracking-wider border border-brand-200/70 mb-4">
+                            FAQ
+                        </span>
+                        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mb-4">
+                            Frequently Asked Questions
+                        </h2>
+                        <p class="text-lg text-slate-600">
+                            Straightforward answers about our commission-only model.
+                        </p>
                     </div>
 
-                    <div class="space-y-4" id="faq-accordion">
-                        <!-- Question 1 -->
-                        <div class="faq-item bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden" data-open="true">
-                            <button type="button" class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 focus:outline-none cursor-pointer">
-                                <span class="font-bold text-slate-900 text-base sm:text-lg">How does commission-only pricing actually work?</span>
-                                <svg class="faq-icon w-5 h-5 text-brand-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <div class="space-y-4 reveal">
+                        <!-- FAQ 1 -->
+                        <div class="faq-item bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-sm" data-open="true">
+                            <button type="button" class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-bold text-slate-900 hover:text-brand-600 transition-colors cursor-pointer" aria-expanded="true">
+                                <span>Is there really $0 upfront cost?</span>
+                                <svg class="faq-icon w-5 h-5 text-slate-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"></path>
                                 </svg>
                             </button>
                             <div class="faq-content">
                                 <div class="faq-inner">
-                                    <p class="px-6 pb-5 text-slate-600 leading-relaxed text-sm sm:text-base">
-                                        Instead of charging you a hefty monthly agency retainer upfront, we build, launch, and manage your campaigns for $0 upfront service fees. We only earn a commission when the campaign works and generates real results for your business.
+                                    <p class="px-6 pb-5 text-slate-600 leading-relaxed">
+                                        Yes! We charge $0 in upfront agency fees or monthly retainers. We build your campaigns, run your ads, and manage your social media, and we only earn a commission when our work brings in results.
                                     </p>
                                 </div>
                             </div>
                         </div>
 
-                        <!-- Question 2 -->
-                        <div class="faq-item bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden" data-open="false">
-                            <button type="button" class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 focus:outline-none cursor-pointer">
-                                <span class="font-bold text-slate-900 text-base sm:text-lg">Do I need to be located in Columbus, Ohio?</span>
-                                <svg class="faq-icon w-5 h-5 text-brand-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <!-- FAQ 2 -->
+                        <div class="faq-item bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-sm" data-open="false">
+                            <button type="button" class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-bold text-slate-900 hover:text-brand-600 transition-colors cursor-pointer" aria-expanded="false">
+                                <span>How does the commission structure work?</span>
+                                <svg class="faq-icon w-5 h-5 text-slate-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"></path>
                                 </svg>
                             </button>
                             <div class="faq-content">
                                 <div class="faq-inner">
-                                    <p class="px-6 pb-5 text-slate-600 leading-relaxed text-sm sm:text-base">
-                                        No! While our on-site advertisement creation and filming are currently exclusive to the Columbus, Ohio area, we partner with businesses nationwide to run ad campaigns and manage social media pages completely remotely.
+                                    <p class="px-6 pb-5 text-slate-600 leading-relaxed">
+                                        Before launching any campaign, we agree on clear, transparent performance metrics and a fair commission percentage tailored to your business margins. Everything is tracked openly so you always know your exact return.
                                     </p>
                                 </div>
                             </div>
                         </div>
 
-                        <!-- Question 3 -->
-                        <div class="faq-item bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden" data-open="false">
-                            <button type="button" class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 focus:outline-none cursor-pointer">
-                                <span class="font-bold text-slate-900 text-base sm:text-lg">What do you need from me to get started?</span>
-                                <svg class="faq-icon w-5 h-5 text-brand-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <!-- FAQ 3 -->
+                        <div class="faq-item bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-sm" data-open="false">
+                            <button type="button" class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-bold text-slate-900 hover:text-brand-600 transition-colors cursor-pointer" aria-expanded="false">
+                                <span>What if my business is outside Columbus, Ohio?</span>
+                                <svg class="faq-icon w-5 h-5 text-slate-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"></path>
                                 </svg>
                             </button>
                             <div class="faq-content">
                                 <div class="faq-inner">
-                                    <p class="px-6 pb-5 text-slate-600 leading-relaxed text-sm sm:text-base">
-                                        Just click "Get Started" and fill out our brief business survey. Share your goals, estimated budget, and current marketing challenges—our team will review everything and reach out to map out your custom strategy.
+                                    <p class="px-6 pb-5 text-slate-600 leading-relaxed">
+                                        We happily work with businesses nationwide! While on-site advertisement filming is currently limited to the Columbus, Ohio metro area, we handle full ad campaign creation, ad management, and social media management remotely for clients anywhere.
                                     </p>
                                 </div>
                             </div>
                         </div>
 
-                        <!-- Question 4 -->
-                        <div class="faq-item bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden" data-open="false">
-                            <button type="button" class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 focus:outline-none cursor-pointer">
-                                <span class="font-bold text-slate-900 text-base sm:text-lg">Is there a long-term contract?</span>
-                                <svg class="faq-icon w-5 h-5 text-brand-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <!-- FAQ 4 -->
+                        <div class="faq-item bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-sm" data-open="false">
+                            <button type="button" class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-bold text-slate-900 hover:text-brand-600 transition-colors cursor-pointer" aria-expanded="false">
+                                <span>What happens if a campaign doesn't perform?</span>
+                                <svg class="faq-icon w-5 h-5 text-slate-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"></path>
                                 </svg>
                             </button>
                             <div class="faq-content">
                                 <div class="faq-inner">
-                                    <p class="px-6 pb-5 text-slate-600 leading-relaxed text-sm sm:text-base">
-                                        We believe in earning your partnership through performance, not trapping you in rigid, multi-year agency contracts. We'll walk through clear, transparent partnership terms tailored to your business before anything launches.
+                                    <p class="px-6 pb-5 text-slate-600 leading-relaxed">
+                                        If a campaign doesn't generate results, you owe NextUp $0 in commission. Because our success is tied directly to yours, we continuously test, optimize, and refine your ads to make sure they win.
                                     </p>
                                 </div>
                             </div>
@@ -666,52 +992,42 @@
                 </div>
             </section>
 
-            <!-- Bottom CTA Banner on Home -->
-            <section class="py-16 bg-slate-50">
-                <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <div class="relative bg-slate-900 rounded-3xl p-10 sm:p-14 lg:p-16 text-center overflow-hidden shadow-2xl border border-slate-800">
-                        <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-[36rem] h-64 bg-brand-600/30 rounded-full blur-3xl pointer-events-none"></div>
-                        <div class="relative z-10 max-w-2xl mx-auto">
-                            <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight mb-5">
-                                Ready to grow without the upfront risk?
-                            </h2>
-                            <p class="text-slate-300 text-lg mb-9 leading-relaxed">
-                                Tell us about your business in 2 minutes. Let's build a performance-driven campaign where we only win when you do.
-                            </p>
-                            <a href="#contact" data-navigate="contact" class="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-brand-500 to-blue-500 hover:from-brand-400 hover:to-blue-400 text-white px-8 py-4 rounded-xl font-bold text-lg transition-all duration-300 shadow-lg shadow-brand-600/30 hover:shadow-xl hover:-translate-y-0.5 cursor-pointer">
-                                Start Your Partnership
-                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
-                                </svg>
-                            </a>
-                        </div>
-                    </div>
+            <!-- BOTTOM CTA BANNER -->
+            <section class="py-20 bg-slate-900 text-white relative overflow-hidden">
+                <div data-parallax="0.1" class="absolute -top-24 left-1/2 -translate-x-1/2 w-[36rem] h-72 bg-brand-600/30 rounded-full blur-3xl pointer-events-none will-change-transform"></div>
+                <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10 reveal-scale">
+                    <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight mb-5">
+                        Ready to Grow Without Upfront Agency Risk?
+                    </h2>
+                    <p class="text-lg text-slate-300 max-w-2xl mx-auto mb-9">
+                        Tell us a little about your business and marketing goals. Let's build a performance-based partnership where we only win when you win.
+                    </p>
+                    <button type="button" data-navigate="contact" class="inline-flex items-center gap-2 bg-gradient-to-r from-brand-600 via-brand-500 to-blue-500 bg-[length:200%_auto] bg-left hover:bg-right text-white px-8 py-4 rounded-xl font-bold text-lg transition-all duration-300 shadow-lg shadow-brand-600/30 hover:shadow-xl hover:-translate-y-0.5 cursor-pointer">
+                        Start Your Survey
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                        </svg>
+                    </button>
                 </div>
             </section>
         </div>
 
         <!-- ================================================================ -->
-        <!-- PAGE 2: ABOUT US                                                 -->
+        <!-- PAGE 2: ABOUT US (HIDDEN BY DEFAULT)                             -->
         <!-- ================================================================ -->
-        <div id="about" class="page-section hidden py-20 lg:py-28 bg-white relative overflow-hidden">
-            <div class="absolute top-0 right-0 w-96 h-96 bg-brand-50 rounded-full blur-3xl opacity-70 pointer-events-none"></div>
-            <div class="absolute bottom-0 left-0 w-96 h-96 bg-blue-50 rounded-full blur-3xl opacity-70 pointer-events-none"></div>
-
-            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-                <!-- Editorial Header -->
-                <div class="max-w-3xl mx-auto text-center mb-14">
-                    <span class="inline-flex items-center px-3.5 py-1 rounded-full bg-brand-50 border border-brand-200/80 text-brand-700 text-xs font-bold uppercase tracking-wider mb-5">
-                        Our Mission
+        <div id="about" class="page-section hidden">
+            <!-- Editorial Mission Hero -->
+            <section class="relative bg-white py-20 lg:py-28 border-b border-slate-200/80 overflow-hidden">
+                <div class="absolute inset-0 bg-dot-grid opacity-55 pointer-events-none"></div>
+                <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-brand-50 text-brand-700 text-xs font-bold uppercase tracking-wider border border-brand-200/70 mb-5">
+                        About NextUp
                     </span>
-                    <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight">
-                        Built to Remove the Risk of Growth
+                    <h1 class="text-4xl sm:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight mb-8">
+                        Making High-Impact Advertising <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-600 to-blue-400">Affordable for Everyone</span>.
                     </h1>
-                </div>
-
-                <!-- Mission Story Card -->
-                <div class="bg-slate-50/90 rounded-3xl p-8 sm:p-12 border border-slate-200/80 mb-14 shadow-sm">
-                    <div class="max-w-3xl mx-auto space-y-6 text-slate-600 text-lg leading-relaxed">
-                        <p class="text-slate-900 font-semibold text-xl leading-relaxed">
+                    <div class="space-y-6 text-lg md:text-xl text-slate-600 leading-relaxed max-w-3xl mx-auto">
+                        <p>
                             Our mission is to make advertising affordable for everyone. We know how difficult it can be to get a business off the ground, which is why we completely eliminated the upfront risk of traditional marketing agencies.
                         </p>
                         <p>
@@ -722,200 +1038,197 @@
                         </p>
                     </div>
                 </div>
+            </section>
 
-                <!-- 3-Card "What Drives Us" Bento Grid -->
-                <div class="mb-16">
-                    <h2 class="text-2xl font-extrabold text-slate-900 text-center mb-8">What Drives Us</h2>
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                        <div class="bg-white p-7 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md hover:border-brand-200 transition-all">
-                            <div class="w-11 h-11 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center mb-5">
+            <!-- 3-Card "What Drives Us" Bento Grid -->
+            <section class="py-20 bg-[#f8fafc]">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center mb-14 reveal">
+                        <h2 class="text-3xl font-extrabold text-slate-900 tracking-tight mb-3">What Drives Us</h2>
+                        <p class="text-slate-600 text-lg">Three core principles behind every campaign we build.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
+                        <!-- Card 1 -->
+                        <div class="reveal sheen-card bg-white rounded-2xl p-8 border border-slate-200/90 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
+                            <div class="w-12 h-12 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center mb-6">
                                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
                                 </svg>
                             </div>
-                            <h3 class="text-lg font-bold text-slate-900 mb-2">Zero Upfront Risk</h3>
-                            <p class="text-slate-600 text-sm leading-relaxed">
-                                We remove the barrier of entry so you can invest in growth with confidence rather than gambling on agency retainers.
+                            <h3 class="text-xl font-bold text-slate-900 mb-3">Zero Upfront Risk</h3>
+                            <p class="text-slate-600 leading-relaxed">
+                                Great businesses shouldn't be locked out of growth because of massive retainers. We remove the financial barrier so you can scale safely.
                             </p>
                         </div>
 
-                        <div class="bg-white p-7 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md hover:border-brand-200 transition-all">
-                            <div class="w-11 h-11 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center mb-5">
+                        <!-- Card 2 -->
+                        <div class="reveal sheen-card bg-white rounded-2xl p-8 border border-slate-200/90 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300" style="transition-delay: 100ms;">
+                            <div class="w-12 h-12 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center mb-6">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                </svg>
+                            </div>
+                            <h3 class="text-xl font-bold text-slate-900 mb-3">Aligned Incentives</h3>
+                            <p class="text-slate-600 leading-relaxed">
+                                When our compensation is tied directly to your results, every decision we make is laser-focused on generating real growth for your business.
+                            </p>
+                        </div>
+
+                        <!-- Card 3 -->
+                        <div class="reveal sheen-card bg-white rounded-2xl p-8 border border-slate-200/90 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300" style="transition-delay: 200ms;">
+                            <div class="w-12 h-12 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center mb-6">
                                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
                                 </svg>
                             </div>
-                            <h3 class="text-lg font-bold text-slate-900 mb-2">Hands-On Execution</h3>
-                            <p class="text-slate-600 text-sm leading-relaxed">
-                                We don't hand you a slideshow and leave. We script, produce, launch, optimize, and manage your campaigns end-to-end.
-                            </p>
-                        </div>
-
-                        <div class="bg-white p-7 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md hover:border-brand-200 transition-all">
-                            <div class="w-11 h-11 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center mb-5">
-                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
-                                </svg>
-                            </div>
-                            <h3 class="text-lg font-bold text-slate-900 mb-2">Shared Success</h3>
-                            <p class="text-slate-600 text-sm leading-relaxed">
-                                Your wins are our wins. Because we're paid by commission, we are relentlessly focused on delivering measurable results.
+                            <h3 class="text-xl font-bold text-slate-900 mb-3">Hands-On Execution</h3>
+                            <p class="text-slate-600 leading-relaxed">
+                                From crafting compelling ads to optimizing live campaigns and growing your social pages, we roll up our sleeves and do the heavy lifting.
                             </p>
                         </div>
                     </div>
-                </div>
 
-                <!-- About CTA Card -->
-                <div class="bg-slate-900 rounded-3xl p-8 sm:p-12 text-center sm:text-left flex flex-col sm:flex-row items-center justify-between gap-6 shadow-xl">
-                    <div>
-                        <h3 class="text-2xl sm:text-3xl font-extrabold text-white mb-2">Ready to partner with NextUp?</h3>
-                        <p class="text-slate-300">Fill out our quick survey and let's talk about your next campaign.</p>
+                    <!-- Bottom CTA Card -->
+                    <div class="reveal bg-slate-900 text-white rounded-3xl p-10 text-center shadow-xl border border-slate-800 max-w-4xl mx-auto">
+                        <h3 class="text-2xl sm:text-3xl font-extrabold mb-4">Ready to Partner With NextUp?</h3>
+                        <p class="text-slate-300 max-w-xl mx-auto mb-8">
+                            Share your goals in our quick intake survey and let's start building a campaign with $0 upfront cost.
+                        </p>
+                        <button type="button" data-navigate="contact" class="inline-flex items-center gap-2 bg-gradient-to-r from-brand-600 to-blue-500 hover:from-brand-500 hover:to-blue-400 text-white px-8 py-4 rounded-xl font-bold text-lg transition-all shadow-lg hover:shadow-xl hover:-translate-y-0.5 cursor-pointer">
+                            Work With Us
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                            </svg>
+                        </button>
                     </div>
-                    <a href="#contact" data-navigate="contact" class="flex-shrink-0 inline-flex items-center gap-2 bg-gradient-to-r from-brand-500 to-blue-500 hover:from-brand-400 hover:to-blue-400 text-white px-7 py-3.5 rounded-xl font-bold transition-all shadow-lg hover:-translate-y-0.5 cursor-pointer">
-                        Work With Us
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
-                        </svg>
-                    </a>
                 </div>
-            </div>
+            </section>
         </div>
 
         <!-- ================================================================ -->
-        <!-- PAGE 3: CONTACT / GET STARTED                                    -->
+        <!-- PAGE 3: CONTACT / GET STARTED (HIDDEN BY DEFAULT)                -->
         <!-- ================================================================ -->
-        <div id="contact" class="page-section hidden py-16 lg:py-24 bg-slate-50">
+        <div id="contact" class="page-section hidden py-16 lg:py-24 bg-[#f8fafc]">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+                <div class="text-center max-w-2xl mx-auto mb-14">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-brand-50 text-brand-700 text-xs font-bold uppercase tracking-wider border border-brand-200/70 mb-4">
+                        Get Started
+                    </span>
+                    <h1 class="text-4xl font-extrabold text-slate-900 tracking-tight mb-4">
+                        Let's Build Your Campaign
+                    </h1>
+                    <p class="text-lg text-slate-600">
+                        Fill out the survey below so we can understand your business needs and determine how to best tailor our performance-based services to help you grow.
+                    </p>
+                </div>
 
-                    <!-- Left Column: What Happens Next + Direct Contact -->
-                    <div class="lg:col-span-5 space-y-8">
-                        <div>
-                            <span class="inline-flex items-center px-3 py-1 rounded-full bg-brand-50 border border-brand-200 text-brand-700 text-xs font-bold uppercase tracking-wider mb-4">
-                                Get Started
-                            </span>
-                            <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mb-4">
-                                Let's Build Your Next Campaign
-                            </h1>
-                            <p class="text-slate-600 text-base sm:text-lg leading-relaxed">
-                                Fill out the survey below so we can understand your business needs. We use this information strictly to determine how we can best tailor our services to help you grow.
-                            </p>
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                    <!-- Left Column: What Happens Next Timeline + Direct Email Card -->
+                    <div class="lg:col-span-5 space-y-6">
+                        <div class="bg-white rounded-2xl p-7 border border-slate-200/90 shadow-sm">
+                            <h2 class="text-lg font-extrabold text-slate-900 mb-6">What Happens Next</h2>
+                            <div class="space-y-6 relative before:content-[''] before:absolute before:left-4 before:top-3 before:bottom-3 before:w-0.5 before:bg-brand-100">
+                                <div class="flex items-start gap-4 relative z-10">
+                                    <div class="w-8 h-8 rounded-full bg-brand-600 text-white font-bold text-sm flex items-center justify-center flex-shrink-0 shadow-sm">1</div>
+                                    <div>
+                                        <h3 class="font-bold text-slate-900 text-sm">We Review Your Survey</h3>
+                                        <p class="text-sm text-slate-600 mt-0.5">We analyze your business, website, and current marketing challenges.</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start gap-4 relative z-10">
+                                    <div class="w-8 h-8 rounded-full bg-brand-600 text-white font-bold text-sm flex items-center justify-center flex-shrink-0 shadow-sm">2</div>
+                                    <div>
+                                        <h3 class="font-bold text-slate-900 text-sm">Custom Strategy Call</h3>
+                                        <p class="text-sm text-slate-600 mt-0.5">We align on your goals and map out a tailored commission-only plan.</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start gap-4 relative z-10">
+                                    <div class="w-8 h-8 rounded-full bg-brand-600 text-white font-bold text-sm flex items-center justify-center flex-shrink-0 shadow-sm">3</div>
+                                    <div>
+                                        <h3 class="font-bold text-slate-900 text-sm">Launch at $0 Upfront</h3>
+                                        <p class="text-sm text-slate-600 mt-0.5">We create your ads, run your campaigns, and grow your social presence.</p>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
 
-                        <!-- 3-Step Timeline -->
-                        <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm">
-                            <h2 class="text-sm font-bold uppercase tracking-wider text-slate-900 mb-5">What Happens Next</h2>
-                            <ol class="space-y-5 relative before:absolute before:left-[15px] before:top-2 before:bottom-2 before:w-0.5 before:bg-brand-100">
-                                <li class="relative flex items-start gap-4">
-                                    <span class="relative z-10 w-8 h-8 rounded-full bg-brand-600 text-white text-xs font-bold flex items-center justify-center flex-shrink-0 shadow-sm">1</span>
-                                    <div>
-                                        <p class="font-bold text-slate-900 text-sm">Submit Your Survey</p>
-                                        <p class="text-xs text-slate-500 mt-0.5">Tell us about your business, budget, and marketing goals.</p>
-                                    </div>
-                                </li>
-                                <li class="relative flex items-start gap-4">
-                                    <span class="relative z-10 w-8 h-8 rounded-full bg-brand-100 text-brand-700 text-xs font-bold flex items-center justify-center flex-shrink-0">2</span>
-                                    <div>
-                                        <p class="font-bold text-slate-900 text-sm">Strategy &amp; Fit Review</p>
-                                        <p class="text-xs text-slate-500 mt-0.5">Our team reviews your goals and maps out a tailored plan.</p>
-                                    </div>
-                                </li>
-                                <li class="relative flex items-start gap-4">
-                                    <span class="relative z-10 w-8 h-8 rounded-full bg-brand-100 text-brand-700 text-xs font-bold flex items-center justify-center flex-shrink-0">3</span>
-                                    <div>
-                                        <p class="font-bold text-slate-900 text-sm">Launch &amp; Grow Together</p>
-                                        <p class="text-xs text-slate-500 mt-0.5">We build and manage your campaigns with $0 upfront cost.</p>
-                                    </div>
-                                </li>
-                            </ol>
-                        </div>
-
-                        <!-- Direct Contact Card with Click-to-Copy -->
-                        <div class="bg-slate-900 text-white rounded-2xl p-6 shadow-md">
-                            <p class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Direct Contact</p>
-                            <button type="button" data-copy-email="NextUpAdvertising1@gmail.com" class="group flex items-center justify-between w-full bg-slate-800/80 hover:bg-slate-800 border border-slate-700 rounded-xl px-4 py-3 transition-colors text-left cursor-pointer">
-                                <span class="font-medium text-sm sm:text-base text-slate-100 group-hover:text-brand-400 transition-colors truncate mr-2">NextUpAdvertising1@gmail.com</span>
-                                <span class="inline-flex items-center gap-1 text-xs font-semibold text-brand-400 bg-brand-500/10 px-2.5 py-1 rounded-lg flex-shrink-0">
-                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <!-- Direct Contact Card -->
+                        <div class="bg-slate-900 text-white rounded-2xl p-6 border border-slate-800 shadow-md">
+                            <p class="text-xs font-bold uppercase tracking-wider text-brand-400 mb-1">Direct Contact</p>
+                            <p class="text-sm text-slate-300 mb-4">Prefer to email us directly? Click below to copy our address.</p>
+                            <button type="button" onclick="copyEmailToClipboard('NextUpAdvertising1@gmail.com')" class="w-full flex items-center justify-between gap-3 bg-slate-800 hover:bg-slate-700/90 border border-slate-700 px-4 py-3 rounded-xl text-sm font-semibold text-white transition-colors cursor-pointer group">
+                                <span class="truncate">NextUpAdvertising1@gmail.com</span>
+                                <span class="inline-flex items-center gap-1 text-xs text-brand-400 group-hover:text-brand-300 flex-shrink-0">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
                                     </svg>
                                     Copy
                                 </span>
                             </button>
-                            <p class="text-xs text-slate-400 mt-4 leading-relaxed">
-                                <strong class="text-slate-300">Service Area:</strong> On-site ad production in Columbus, OH &bull; Ad &amp; social media management nationwide.
+                        </div>
+
+                        <!-- Service Area Note -->
+                        <div class="bg-brand-50/70 border border-brand-200/80 rounded-2xl p-5 flex items-start gap-3">
+                            <svg class="w-5 h-5 text-brand-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                                <strong>Service Area Note:</strong> On-site advertisement creation is available in the Columbus, Ohio metro area. Remote ad management &amp; social media management are available nationwide.
                             </p>
                         </div>
                     </div>
 
-                    <!-- Right Column: Formspree Survey Form -->
+                    <!-- Right Column: Formspree Intake Survey Form -->
                     <div class="lg:col-span-7">
-                        <div class="bg-white p-7 sm:p-10 rounded-3xl shadow-xl shadow-slate-200/60 border border-slate-200/80">
+                        <div class="bg-white p-8 md:p-10 rounded-2xl shadow-xl shadow-slate-200/60 border border-slate-200/80">
                             <form id="contact-form" action="https://formspree.io/f/xaendjrv" method="POST" class="space-y-6">
-
                                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                                    <!-- Name -->
                                     <div>
-                                        <label for="name" class="block text-sm font-semibold text-slate-700 mb-2">Your Name <span class="text-brand-600">*</span></label>
-                                        <input type="text" id="name" name="name" required placeholder="Jane Doe" class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:ring-2 focus:ring-brand-500/30 focus:border-brand-600 bg-slate-50/70 focus:bg-white transition-all text-slate-900 placeholder:text-slate-400">
+                                        <label for="name" class="block text-sm font-semibold text-slate-700 mb-2">Your Name *</label>
+                                        <input type="text" id="name" name="name" required class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:ring-2 focus:ring-brand-500/40 focus:border-brand-500 bg-slate-50 focus:bg-white transition-all shadow-sm">
                                     </div>
-
-                                    <!-- Business Name -->
                                     <div>
-                                        <label for="business-name" class="block text-sm font-semibold text-slate-700 mb-2">Business Name <span class="text-brand-600">*</span></label>
-                                        <input type="text" id="business-name" name="business-name" required placeholder="Acme Local Co." class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:ring-2 focus:ring-brand-500/30 focus:border-brand-600 bg-slate-50/70 focus:bg-white transition-all text-slate-900 placeholder:text-slate-400">
+                                        <label for="business-name" class="block text-sm font-semibold text-slate-700 mb-2">Business Name *</label>
+                                        <input type="text" id="business-name" name="business-name" required class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:ring-2 focus:ring-brand-500/40 focus:border-brand-500 bg-slate-50 focus:bg-white transition-all shadow-sm">
                                     </div>
                                 </div>
 
                                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                                    <!-- Email -->
                                     <div>
-                                        <label for="email" class="block text-sm font-semibold text-slate-700 mb-2">Email Address <span class="text-brand-600">*</span></label>
-                                        <input type="email" id="email" name="email" required placeholder="jane@acmelocal.com" class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:ring-2 focus:ring-brand-500/30 focus:border-brand-600 bg-slate-50/70 focus:bg-white transition-all text-slate-900 placeholder:text-slate-400">
+                                        <label for="email" class="block text-sm font-semibold text-slate-700 mb-2">Email Address *</label>
+                                        <input type="email" id="email" name="email" required class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:ring-2 focus:ring-brand-500/40 focus:border-brand-500 bg-slate-50 focus:bg-white transition-all shadow-sm">
                                     </div>
-
-                                    <!-- Phone -->
                                     <div>
-                                        <label for="phone" class="block text-sm font-semibold text-slate-700 mb-2">Phone Number <span class="text-slate-400 font-normal">(Optional)</span></label>
-                                        <input type="tel" id="phone" name="phone" placeholder="(614) 555-0199" class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:ring-2 focus:ring-brand-500/30 focus:border-brand-600 bg-slate-50/70 focus:bg-white transition-all text-slate-900 placeholder:text-slate-400">
+                                        <label for="phone" class="block text-sm font-semibold text-slate-700 mb-2">Phone Number</label>
+                                        <input type="tel" id="phone" name="phone" class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:ring-2 focus:ring-brand-500/40 focus:border-brand-500 bg-slate-50 focus:bg-white transition-all shadow-sm">
                                     </div>
                                 </div>
 
-                                <!-- Website URL -->
                                 <div>
-                                    <label for="website" class="block text-sm font-semibold text-slate-700 mb-2">Website URL <span class="text-slate-400 font-normal">(Optional)</span></label>
-                                    <input type="url" id="website" name="website" placeholder="https://www.yourwebsite.com" class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:ring-2 focus:ring-brand-500/30 focus:border-brand-600 bg-slate-50/70 focus:bg-white transition-all text-slate-900 placeholder:text-slate-400">
+                                    <label for="website" class="block text-sm font-semibold text-slate-700 mb-2">Website URL</label>
+                                    <input type="url" id="website" name="website" placeholder="https://www.yourwebsite.com" class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:ring-2 focus:ring-brand-500/40 focus:border-brand-500 bg-slate-50 focus:bg-white transition-all shadow-sm">
                                 </div>
 
-                                <!-- Marketing Budget -->
                                 <div>
-                                    <label for="budget" class="block text-sm font-semibold text-slate-700 mb-2">Estimated Monthly Marketing Budget <span class="text-brand-600">*</span></label>
-                                    <div class="relative">
-                                        <select id="budget" name="budget" required class="w-full px-4 py-3 pr-10 border border-slate-200 rounded-xl focus:ring-2 focus:ring-brand-500/30 focus:border-brand-600 bg-slate-50/70 focus:bg-white transition-all text-slate-900 appearance-none cursor-pointer">
-                                            <option value="" disabled selected>Select an option...</option>
-                                            <option value="Under $500">Under $500</option>
-                                            <option value="$500 - $1,000">$500 - $1,000</option>
-                                            <option value="$1,000 - $2,500">$1,000 - $2,500</option>
-                                            <option value="$2,500 - $5,000">$2,500 - $5,000</option>
-                                            <option value="$5,000+">$5,000+</option>
-                                        </select>
-                                        <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3.5 text-slate-500">
-                                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"></path>
-                                            </svg>
-                                        </div>
-                                    </div>
+                                    <label for="budget" class="block text-sm font-semibold text-slate-700 mb-2">Estimated Monthly Marketing Budget *</label>
+                                    <select id="budget" name="budget" required class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:ring-2 focus:ring-brand-500/40 focus:border-brand-500 bg-slate-50 focus:bg-white transition-all shadow-sm">
+                                        <option value="" disabled selected>Select an option...</option>
+                                        <option value="Under $500">Under $500</option>
+                                        <option value="$500 - $1,000">$500 - $1,000</option>
+                                        <option value="$1,000 - $2,500">$1,000 - $2,500</option>
+                                        <option value="$2,500 - $5,000">$2,500 - $5,000</option>
+                                        <option value="$5,000+">$5,000+</option>
+                                    </select>
                                 </div>
 
-                                <!-- Current Challenges -->
                                 <div>
-                                    <label for="challenges" class="block text-sm font-semibold text-slate-700 mb-2">What are your current marketing challenges? <span class="text-brand-600">*</span></label>
-                                    <textarea id="challenges" name="challenges" rows="4" required placeholder="Tell us about your goals, what hasn't worked in the past, or what you need help with the most..." class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:ring-2 focus:ring-brand-500/30 focus:border-brand-600 bg-slate-50/70 focus:bg-white transition-all text-slate-900 placeholder:text-slate-400 resize-y"></textarea>
+                                    <label for="challenges" class="block text-sm font-semibold text-slate-700 mb-2">What are your current marketing challenges? *</label>
+                                    <textarea id="challenges" name="challenges" rows="4" required placeholder="Tell us about your goals, what hasn't worked in the past, or what you need help with the most..." class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:ring-2 focus:ring-brand-500/40 focus:border-brand-500 bg-slate-50 focus:bg-white transition-all shadow-sm resize-y"></textarea>
                                 </div>
 
-                                <!-- Submit Button with Spinner -->
                                 <div class="pt-2">
-                                    <button type="submit" id="submit-btn" class="w-full bg-gradient-to-r from-brand-600 via-brand-500 to-blue-500 bg-[length:200%_auto] bg-left hover:bg-right text-white font-bold py-4 px-6 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2 transition-all duration-300 shadow-lg shadow-brand-600/25 hover:shadow-xl hover:-translate-y-0.5 text-base sm:text-lg flex justify-center items-center gap-2.5 disabled:opacity-70 disabled:cursor-not-allowed cursor-pointer">
+                                    <button type="submit" id="submit-btn" class="w-full bg-gradient-to-r from-brand-600 via-brand-500 to-blue-500 bg-[length:200%_auto] bg-left hover:bg-right text-white font-bold py-4 px-6 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2 transition-all duration-300 shadow-lg shadow-brand-600/25 hover:shadow-xl hover:-translate-y-0.5 text-lg flex justify-center items-center gap-2.5 cursor-pointer disabled:opacity-70 disabled:cursor-not-allowed">
                                         <svg id="submit-spinner" class="hidden animate-spin h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                                             <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
                                             <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
@@ -924,8 +1237,8 @@
                                     </button>
                                 </div>
 
-                                <!-- Inline Error Container -->
-                                <div id="form-error" role="alert" class="hidden p-4 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm font-medium text-center"></div>
+                                <!-- Inline Error Box -->
+                                <div id="form-error" class="hidden mt-4 p-4 rounded-xl bg-red-50 border border-red-200 text-red-800 text-sm font-medium text-center"></div>
                             </form>
                         </div>
                     </div>
@@ -934,302 +1247,673 @@
         </div>
 
         <!-- ================================================================ -->
-        <!-- PAGE 4: THANK YOU                                                -->
+        <!-- PAGE 4: THANK YOU (HIDDEN BY DEFAULT)                            -->
         <!-- ================================================================ -->
-        <div id="thank-you" class="page-section hidden py-24 lg:py-32 bg-slate-50">
+        <div id="thank-you" class="page-section hidden py-28 lg:py-36 bg-white text-center">
             <div class="max-w-xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="bg-white rounded-3xl p-8 sm:p-12 text-center shadow-xl shadow-slate-200/60 border border-slate-200/80">
-                    <div class="w-20 h-20 bg-emerald-50 text-emerald-500 rounded-full flex items-center justify-center mx-auto mb-7 ring-8 ring-emerald-50/60">
-                        <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8" d="M5 13l4 4L19 7"></path>
-                        </svg>
-                    </div>
-                    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mb-4">Thank You for Reaching Out!</h2>
-                    <p class="text-base sm:text-lg text-slate-600 mb-10 leading-relaxed">
-                        We've successfully received your survey. Our team will review your business needs and get back to you shortly to discuss how we can partner together.
-                    </p>
-                    <div class="flex flex-col items-center justify-center space-y-5">
-                        <button type="button" data-navigate="home" class="w-full sm:w-auto bg-slate-900 text-white px-8 py-3.5 rounded-xl font-bold hover:bg-slate-800 transition-all shadow-lg hover:-translate-y-0.5 cursor-pointer">
-                            Return to Home
-                        </button>
-                        <button type="button" id="reset-survey-btn" class="text-slate-500 hover:text-brand-600 text-sm font-semibold transition-colors cursor-pointer">
-                            Need to submit another survey?
-                        </button>
-                    </div>
+                <!-- Animated SVG Circle + Checkmark -->
+                <div class="w-24 h-24 mx-auto mb-8 relative flex items-center justify-center">
+                    <svg class="w-24 h-24" viewBox="0 0 60 60" fill="none">
+                        <circle class="check-circle-path" cx="30" cy="30" r="26" stroke="#10b981" stroke-width="3.5" stroke-linecap="round" fill="#ecfdf5" />
+                        <path class="check-tick-path" d="M19 30.5L26.5 38L41.5 22.5" stroke="#10b981" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                </div>
+
+                <h1 class="text-4xl font-extrabold text-slate-900 mb-5 tracking-tight">Thank You for Reaching Out!</h1>
+                <p class="text-lg text-slate-600 mb-10 leading-relaxed">
+                    We've successfully received your survey. Our team will review your business needs and get back to you shortly to discuss how we can partner together.
+                </p>
+
+                <div class="flex flex-col items-center justify-center space-y-5">
+                    <button type="button" data-navigate="home" class="bg-slate-900 hover:bg-slate-800 text-white px-8 py-3.5 rounded-xl font-bold transition-all shadow-lg hover:-translate-y-0.5 cursor-pointer">
+                        Return to Home
+                    </button>
+                    <button type="button" onclick="resetFormState()" class="text-slate-500 hover:text-brand-600 text-sm font-semibold transition-colors cursor-pointer">
+                        Need to submit another survey?
+                    </button>
                 </div>
             </div>
         </div>
 
     </main>
 
-    <!-- Persistent Dark Slate Footer -->
-    <footer class="bg-slate-900 text-white pt-16 pb-12 border-t border-slate-800">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-12 border-b border-slate-800">
-                <!-- Brand -->
-                <div>
-                    <a href="#home" data-navigate="home" class="inline-flex items-center gap-2.5 text-2xl font-extrabold tracking-tight text-white mb-3 cursor-pointer">
-                        <div class="w-8 h-8 bg-gradient-to-br from-brand-500 to-brand-700 text-white rounded-lg flex items-center justify-center">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
-                            </svg>
-                        </div>
-                        <span>Next<span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-400 to-blue-300">Up</span></span>
-                    </a>
-                    <p class="text-slate-400 text-sm leading-relaxed max-w-xs">
-                        Performance-Based Marketing Solutions. $0 upfront cost &mdash; we only win when you win.
-                    </p>
+    <!-- FOOTER -->
+    <footer class="bg-slate-950 text-white py-14 border-t border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <a href="#home" data-navigate="home" class="inline-flex justify-center items-center gap-2 text-2xl font-extrabold tracking-tight mb-3 cursor-pointer">
+                <div class="w-7 h-7 bg-brand-600 text-white rounded-lg flex items-center justify-center">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
+                    </svg>
                 </div>
+                <span>Next<span class="text-brand-500">Up</span></span>
+            </a>
+            <p class="text-slate-400 mb-6 text-sm font-medium">Performance-Based Marketing Solutions</p>
 
-                <!-- Quick Navigation Links -->
-                <div>
-                    <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-4">Navigation</h3>
-                    <ul class="space-y-2.5 text-sm font-medium">
-                        <li><a href="#home" data-navigate="home" class="text-slate-300 hover:text-brand-400 transition-colors cursor-pointer">Home</a></li>
-                        <li><a href="#about" data-navigate="about" class="text-slate-300 hover:text-brand-400 transition-colors cursor-pointer">About Us</a></li>
-                        <li><a href="#contact" data-navigate="contact" class="text-slate-300 hover:text-brand-400 transition-colors cursor-pointer">Get Started</a></li>
-                    </ul>
-                </div>
-
-                <!-- Contact Email -->
-                <div>
-                    <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-4">Contact</h3>
-                    <button type="button" data-copy-email="NextUpAdvertising1@gmail.com" class="group inline-flex items-center gap-2.5 text-sm font-medium text-slate-300 hover:text-brand-400 transition-colors focus:outline-none cursor-pointer">
-                        <svg class="h-5 w-5 text-slate-400 group-hover:text-brand-400 transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                        </svg>
-                        <span>NextUpAdvertising1@gmail.com</span>
-                    </button>
-                    <p class="text-xs text-slate-500 mt-3">Columbus, OH (On-Site) &bull; Nationwide (Remote)</p>
-                </div>
+            <!-- Quick Navigation Links -->
+            <div class="flex items-center justify-center gap-6 text-sm font-semibold text-slate-400 mb-6">
+                <a href="#home" data-navigate="home" class="hover:text-white transition-colors cursor-pointer">Home</a>
+                <a href="#about" data-navigate="about" class="hover:text-white transition-colors cursor-pointer">About Us</a>
+                <a href="#contact" data-navigate="contact" class="hover:text-white transition-colors cursor-pointer">Get Started</a>
             </div>
 
-            <!-- Copyright -->
-            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-slate-500 text-sm">
-                <p>&copy; <span id="year"></span> NextUp Advertising. All rights reserved.</p>
-                <p class="text-xs text-slate-600">Built for performance &amp; aligned growth.</p>
+            <div class="flex items-center justify-center gap-2 text-slate-300 mb-8">
+                <svg class="h-5 w-5 text-brand-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                </svg>
+                <button type="button" onclick="copyEmailToClipboard('NextUpAdvertising1@gmail.com')" class="font-medium hover:text-brand-400 transition-colors cursor-pointer">
+                    NextUpAdvertising1@gmail.com
+                </button>
+            </div>
+
+            <div class="border-t border-slate-800 pt-7 text-slate-500 text-xs sm:text-sm font-medium">
+                &copy; <span id="year"></span> NextUp Advertising. All rights reserved.
             </div>
         </div>
     </footer>
 
-    <!-- Bulletproof SPA & Interactivity Script -->
+    <!-- JAVASCRIPT: DEFENSIVELY ISOLATED MODULES -->
     <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            // ----------------------------------------------------
-            // 1. Dynamic Copyright Year
-            // ----------------------------------------------------
+        // Shared State
+        const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        let hasSubmittedForm = false;
+        let activePageId = 'home';
+
+        // Set footer year safely
+        try {
             const yearEl = document.getElementById('year');
-            if (yearEl) {
-                yearEl.textContent = new Date().getFullYear();
-            }
+            if (yearEl) yearEl.textContent = new Date().getFullYear();
+        } catch (err) {
+            console.error('Footer year error:', err);
+        }
 
-            // ----------------------------------------------------
-            // 2. State & Elements
-            // ----------------------------------------------------
-            let hasSubmittedForm = false;
-            const validPages = ['home', 'about', 'contact', 'thank-you'];
+        // ------------------------------------------------------------------
+        // MODULE 1: TRUE 4-PAGE SPA ROUTER & MOBILE MENU
+        // ------------------------------------------------------------------
+        const VALID_PAGES = ['home', 'about', 'contact', 'thank-you'];
 
-            const mobileBtn = document.getElementById('mobile-menu-btn');
-            const mobileMenu = document.getElementById('mobile-menu');
-            const iconOpen = document.getElementById('menu-icon-open');
-            const iconClose = document.getElementById('menu-icon-close');
+        function updateNavActiveState(pageId) {
+            document.querySelectorAll('.nav-link').forEach(link => {
+                const target = link.getAttribute('data-navigate');
+                const isActive = target === pageId;
+                link.classList.toggle('is-active', isActive);
+                link.classList.toggle('text-brand-600', isActive);
+                link.classList.toggle('text-slate-600', !isActive);
+            });
 
-            function closeMobileMenu() {
-                if (!mobileMenu) return;
-                mobileMenu.classList.add('hidden');
-                if (iconOpen) iconOpen.classList.remove('hidden');
-                if (iconClose) iconClose.classList.add('hidden');
-                if (mobileBtn) mobileBtn.setAttribute('aria-expanded', 'false');
-            }
+            document.querySelectorAll('.mobile-link[data-navigate]').forEach(link => {
+                const target = link.getAttribute('data-navigate');
+                if (target === 'contact') return;
+                const isActive = target === pageId;
+                link.classList.toggle('text-brand-600', isActive);
+                link.classList.toggle('bg-brand-50', isActive);
+                link.classList.toggle('text-slate-700', !isActive);
+            });
+        }
 
-            if (mobileBtn && mobileMenu) {
-                mobileBtn.addEventListener('click', () => {
-                    const isNowHidden = mobileMenu.classList.toggle('hidden');
-                    if (iconOpen) iconOpen.classList.toggle('hidden', !isNowHidden);
-                    if (iconClose) iconClose.classList.toggle('hidden', isNowHidden);
-                    mobileBtn.setAttribute('aria-expanded', String(!isNowHidden));
-                });
-            }
+        function closeMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const btn = document.getElementById('mobile-menu-btn');
+            const openIcon = document.getElementById('menu-icon-open');
+            const closeIcon = document.getElementById('menu-icon-close');
+            if (menu) menu.classList.remove('is-open');
+            if (btn) btn.setAttribute('aria-expanded', 'false');
+            if (openIcon) openIcon.classList.remove('hidden');
+            if (closeIcon) closeIcon.classList.add('hidden');
+        }
 
-            // ----------------------------------------------------
-            // 3. Central SPA Navigation Engine
-            // ----------------------------------------------------
-            function updateActiveNav(activePageId) {
-                const desktopLinks = document.querySelectorAll('.nav-link');
-                const mobileLinks = document.querySelectorAll('.mobile-link[data-navigate]');
+        function navigateTo(pageId, scrollTargetId = null, updateHash = true) {
+            try {
+                let targetPage = VALID_PAGES.includes(pageId) ? pageId : 'home';
 
-                desktopLinks.forEach(link => {
-                    const target = link.getAttribute('data-navigate');
-                    if (target === activePageId) {
-                        link.classList.add('text-brand-600', 'bg-brand-50/80');
-                        link.classList.remove('text-slate-600');
-                    } else {
-                        link.classList.remove('text-brand-600', 'bg-brand-50/80');
-                        link.classList.add('text-slate-600');
-                    }
-                });
-
-                mobileLinks.forEach(link => {
-                    const target = link.getAttribute('data-navigate');
-                    if (target === 'contact') return; // Keep CTA button styled
-                    if (target === activePageId) {
-                        link.classList.add('text-brand-600', 'bg-brand-50');
-                        link.classList.remove('text-slate-700');
-                    } else {
-                        link.classList.remove('text-brand-600', 'bg-brand-50');
-                        link.classList.add('text-slate-700');
-                    }
-                });
-            }
-
-            function navigateTo(pageId, scrollTargetId = null, syncHash = true) {
-                let targetPage = validPages.includes(pageId) ? pageId : 'home';
-
-                // Redirect contact to thank-you if already submitted
                 if (targetPage === 'contact' && hasSubmittedForm) {
                     targetPage = 'thank-you';
                 }
 
-                // Hide all page sections
-                const sections = document.querySelectorAll('.page-section');
-                sections.forEach(sec => sec.classList.add('hidden'));
+                activePageId = targetPage;
 
-                // Show target page section and re-trigger fade-in
-                const targetEl = document.getElementById(targetPage);
-                if (targetEl) {
-                    targetEl.classList.remove('hidden');
-                    targetEl.style.animation = 'none';
-                    void targetEl.offsetWidth; // Force reflow for smooth re-animation
-                    targetEl.style.animation = '';
+                document.querySelectorAll('.page-section').forEach(sec => {
+                    sec.classList.add('hidden');
+                });
+
+                const activeSection = document.getElementById(targetPage);
+                if (activeSection) {
+                    activeSection.classList.remove('hidden');
                 }
 
-                // Update active nav indicators & close mobile menu
-                updateActiveNav(targetPage);
-                closeMobileMenu();
-
-                // Safely sync URL hash for GitHub Pages without failing in sandboxed iframes
-                if (syncHash) {
+                if (updateHash) {
                     try {
-                        const desiredHash = '#' + (scrollTargetId || targetPage);
+                        const desiredHash = '#' + targetPage;
                         if (window.location.hash !== desiredHash) {
                             window.location.hash = desiredHash;
                         }
-                    } catch (err) {
-                        // Ignore security errors in restricted iframe previews
+                    } catch (e) {
+                        // Safe ignore in sandboxed iframes
                     }
                 }
 
-                // Scroll to specific element or top of page
+                updateNavActiveState(targetPage);
+                closeMobileMenu();
+
+                const thankYouEl = document.getElementById('thank-you');
+                if (targetPage === 'thank-you' && thankYouEl) {
+                    thankYouEl.classList.remove('play-celebration');
+                    void thankYouEl.offsetWidth;
+                    thankYouEl.classList.add('play-celebration');
+                }
+
                 if (scrollTargetId) {
-                    const scrollEl = document.getElementById(scrollTargetId);
-                    if (scrollEl) {
-                        setTimeout(() => {
-                            scrollEl.scrollIntoView({ behavior: 'smooth' });
-                        }, 50);
-                        return;
-                    }
+                    setTimeout(() => {
+                        const el = document.getElementById(scrollTargetId);
+                        if (el) {
+                            el.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'start' });
+                        }
+                    }, 40);
+                } else {
+                    window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
                 }
-                window.scrollTo({ top: 0, behavior: 'smooth' });
+
+                if (typeof initScrollReveals === 'function') {
+                    initScrollReveals(activeSection);
+                }
+                if (typeof requestScrollUpdate === 'function') {
+                    requestScrollUpdate();
+                }
+            } catch (err) {
+                console.error('Navigation error:', err);
             }
+        }
 
-            // Attach click handlers to all [data-navigate] elements and internal a[href^="#"] links
+        function resetFormState() {
+            hasSubmittedForm = false;
+            navigateTo('contact', null, true);
+        }
+
+        try {
             document.addEventListener('click', (e) => {
-                const navTrigger = e.target.closest('[data-navigate], a[href^="#"]');
-                if (!navTrigger) return;
-
-                e.preventDefault();
-
-                const explicitPage = navTrigger.getAttribute('data-navigate');
-                const explicitScroll = navTrigger.getAttribute('data-scroll');
-
-                if (explicitPage) {
-                    navigateTo(explicitPage, explicitScroll || null);
+                const navTrigger = e.target.closest('[data-navigate]');
+                if (navTrigger) {
+                    e.preventDefault();
+                    const pageId = navTrigger.getAttribute('data-navigate');
+                    const scrollTarget = navTrigger.getAttribute('data-scroll-target') || null;
+                    navigateTo(pageId, scrollTarget, true);
                     return;
                 }
 
-                const href = navTrigger.getAttribute('href') || '';
-                const hashValue = href.replace(/^#/, '');
-                if (validPages.includes(hashValue)) {
-                    navigateTo(hashValue);
-                } else if (hashValue === 'how-it-works') {
-                    navigateTo('home', 'how-it-works');
+                const anchor = e.target.closest('a[href^="#"]');
+                if (anchor) {
+                    const hashVal = anchor.getAttribute('href').slice(1);
+                    if (VALID_PAGES.includes(hashVal)) {
+                        e.preventDefault();
+                        navigateTo(hashVal, null, true);
+                    }
                 }
             });
 
-            // Support browser Back/Forward buttons via hashchange
-            function handleHashRoute() {
-                let rawHash = '';
-                try {
-                    rawHash = (window.location.hash || '').replace(/^#/, '');
-                } catch (err) {
-                    rawHash = 'home';
+            window.addEventListener('hashchange', () => {
+                const hashPage = (window.location.hash || '#home').replace('#', '');
+                if (VALID_PAGES.includes(hashPage) && hashPage !== activePageId) {
+                    navigateTo(hashPage, null, false);
                 }
+            });
 
-                if (rawHash === 'how-it-works') {
-                    navigateTo('home', 'how-it-works', false);
-                } else if (validPages.includes(rawHash)) {
-                    navigateTo(rawHash, null, false);
-                } else {
-                    navigateTo('home', null, false);
-                }
-            }
-
-            window.addEventListener('hashchange', handleHashRoute);
-            handleHashRoute();
-
-            // Reset Survey button on Thank You page
-            const resetSurveyBtn = document.getElementById('reset-survey-btn');
-            if (resetSurveyBtn) {
-                resetSurveyBtn.addEventListener('click', () => {
-                    hasSubmittedForm = false;
-                    navigateTo('contact');
+            const mobileBtn = document.getElementById('mobile-menu-btn');
+            if (mobileBtn) {
+                mobileBtn.addEventListener('click', () => {
+                    const menu = document.getElementById('mobile-menu');
+                    const openIcon = document.getElementById('menu-icon-open');
+                    const closeIcon = document.getElementById('menu-icon-close');
+                    if (!menu) return;
+                    const isOpen = menu.classList.toggle('is-open');
+                    mobileBtn.setAttribute('aria-expanded', String(isOpen));
+                    if (openIcon) openIcon.classList.toggle('hidden', isOpen);
+                    if (closeIcon) closeIcon.classList.toggle('hidden', !isOpen);
                 });
             }
 
-            // ----------------------------------------------------
-            // 4. Interactive FAQ Accordion
-            // ----------------------------------------------------
-            const faqTriggers = document.querySelectorAll('.faq-trigger');
-            faqTriggers.forEach(trigger => {
+            // Respect initial hash if present on load
+            const initialHash = (window.location.hash || '').replace('#', '');
+            if (VALID_PAGES.includes(initialHash) && initialHash !== 'home') {
+                navigateTo(initialHash, null, false);
+            }
+        } catch (err) {
+            console.error('Router init error:', err);
+        }
+
+        // ------------------------------------------------------------------
+        // MODULE 2: DEFENSIVE SCROLL REVEALS & COUNT-UP METRICS
+        // ------------------------------------------------------------------
+        let revealObserver = null;
+
+        function animateCountUp(el) {
+            if (!el || el.dataset.counted === 'true') return;
+            el.dataset.counted = 'true';
+
+            const target = parseInt(el.dataset.target, 10) || 0;
+            const prefix = el.dataset.prefix || '';
+            const suffix = el.dataset.suffix || '';
+
+            if (prefersReducedMotion || target === 0) {
+                el.textContent = `${prefix}${target}${suffix}`;
+                return;
+            }
+
+            const duration = 1000;
+            const startTime = performance.now();
+
+            function step(now) {
+                const progress = Math.min((now - startTime) / duration, 1);
+                const eased = 1 - Math.pow(1 - progress, 3);
+                const current = Math.round(eased * target);
+                el.textContent = `${prefix}${current}${suffix}`;
+                if (progress < 1) {
+                    requestAnimationFrame(step);
+                }
+            }
+            requestAnimationFrame(step);
+        }
+
+        function initScrollReveals(container) {
+            try {
+                if (!container) return;
+                const elements = container.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale');
+                if (!elements.length) return;
+
+                if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+                    elements.forEach(el => {
+                        el.classList.remove('reveal-hidden');
+                        el.querySelectorAll('.count-up').forEach(animateCountUp);
+                    });
+                    return;
+                }
+
+                if (revealObserver) {
+                    revealObserver.disconnect();
+                }
+
+                revealObserver = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.remove('reveal-hidden');
+                            entry.target.querySelectorAll('.count-up').forEach(animateCountUp);
+                            revealObserver.unobserve(entry.target);
+                        }
+                    });
+                }, {
+                    threshold: 0.06,
+                    rootMargin: '0px 0px -24px 0px'
+                });
+
+                elements.forEach(el => {
+                    const rect = el.getBoundingClientRect();
+                    if (rect.top < window.innerHeight * 0.95 && rect.bottom > 0) {
+                        el.classList.remove('reveal-hidden');
+                        el.querySelectorAll('.count-up').forEach(animateCountUp);
+                    } else {
+                        el.classList.add('reveal-hidden');
+                        revealObserver.observe(el);
+                    }
+                });
+
+                // 1200ms Safety Fallback: guarantee nothing is ever trapped invisible
+                setTimeout(() => {
+                    elements.forEach(el => {
+                        const rect = el.getBoundingClientRect();
+                        if (rect.top < window.innerHeight + 100) {
+                            el.classList.remove('reveal-hidden');
+                            el.querySelectorAll('.count-up').forEach(animateCountUp);
+                        }
+                    });
+                }, 1200);
+            } catch (err) {
+                console.error('Scroll reveal error:', err);
+                document.querySelectorAll('.reveal-hidden').forEach(el => el.classList.remove('reveal-hidden'));
+            }
+        }
+
+        // ------------------------------------------------------------------
+        // MODULE 3: SCROLL ENGINE (PROGRESS BAR, NAV MORPH, PARALLAX, TIMELINE)
+        // ------------------------------------------------------------------
+        let scrollTicking = false;
+
+        function updateOnScroll() {
+            scrollTicking = false;
+            try {
+                const scrollY = window.scrollY || window.pageYOffset || 0;
+
+                // Scroll Progress Bar
+                const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+                const scrollPercent = docHeight > 0 ? Math.min(Math.max((scrollY / docHeight) * 100, 0), 100) : 0;
+                const progressBar = document.getElementById('scroll-progress');
+                if (progressBar) {
+                    progressBar.style.width = `${scrollPercent}%`;
+                }
+
+                // Morphing Navbar
+                const nav = document.getElementById('main-nav');
+                if (nav) {
+                    nav.classList.toggle('nav-scrolled', scrollY > 24);
+                }
+
+                if (prefersReducedMotion) return;
+
+                // Parallax Elements
+                const activeSection = document.getElementById(activePageId);
+                if (activeSection) {
+                    activeSection.querySelectorAll('[data-parallax]').forEach(el => {
+                        const speed = parseFloat(el.getAttribute('data-parallax')) || 0;
+                        const rect = el.getBoundingClientRect();
+                        if (rect.bottom > -200 && rect.top < window.innerHeight + 200) {
+                            const offset = scrollY * speed;
+                            el.style.transform = `translate3d(0, ${offset.toFixed(1)}px, 0)`;
+                        }
+                    });
+                }
+
+                // Scroll-Scrubbed 3-Step Process Timeline
+                if (activePageId === 'home') {
+                    const processSec = document.getElementById('how-it-works');
+                    if (processSec) {
+                        const rect = processSec.getBoundingClientRect();
+                        const vh = window.innerHeight;
+                        const start = vh * 0.78;
+                        const end = vh * 0.22;
+                        const rawProgress = (start - rect.top) / (rect.height * 0.55 + (start - end));
+                        const progress = Math.min(Math.max(rawProgress, 0), 1);
+
+                        const desktopLine = document.getElementById('process-line-desktop');
+                        const mobileLine = document.getElementById('process-line-mobile');
+                        if (desktopLine) desktopLine.style.width = `${(progress * 100).toFixed(1)}%`;
+                        if (mobileLine) mobileLine.style.height = `${(progress * 100).toFixed(1)}%`;
+
+                        const stepCards = processSec.querySelectorAll('.process-step-card');
+                        stepCards.forEach((card, idx) => {
+                            const threshold = idx === 0 ? 0.08 : idx === 1 ? 0.45 : 0.78;
+                            card.classList.toggle('step-active', progress >= threshold);
+                        });
+                    }
+                }
+            } catch (err) {
+                console.error('Scroll update error:', err);
+            }
+        }
+
+        function requestScrollUpdate() {
+            if (!scrollTicking) {
+                scrollTicking = true;
+                requestAnimationFrame(updateOnScroll);
+            }
+        }
+
+        try {
+            window.addEventListener('scroll', requestScrollUpdate, { passive: true });
+            window.addEventListener('resize', requestScrollUpdate, { passive: true });
+            initScrollReveals(document.getElementById(activePageId));
+            requestScrollUpdate();
+        } catch (err) {
+            console.error('Scroll engine init error:', err);
+        }
+
+        // ------------------------------------------------------------------
+        // MODULE 4: INTERACTIVE AGENCY COST & ROI RISK CALCULATOR
+        // ------------------------------------------------------------------
+        try {
+            const retainerInput = document.getElementById('calc-retainer');
+            const customersInput = document.getElementById('calc-customers');
+            const saleInput = document.getElementById('calc-sale');
+            const svgChart = document.getElementById('roi-svg-chart');
+
+            if (retainerInput && customersInput && saleInput && svgChart) {
+                const FIXED_COMMISSION_RATE = 0.10;
+                let contractMonths = 6;
+
+                const fmtCurrency = (val) => {
+                    const abs = Math.abs(Math.round(val)).toLocaleString();
+                    return val < 0 ? `-$${abs}` : `$${abs}`;
+                };
+
+                const presets = {
+                    worst: { retainer: 2500, customers: 0, sale: 400 },
+                    steady: { retainer: 2500, customers: 12, sale: 400 },
+                    scaling: { retainer: 3500, customers: 25, sale: 500 }
+                };
+
+                const clearPresetActive = () => {
+                    document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('is-active'));
+                };
+
+                const renderChart = (months, monthlyRev, monthlyRetainer, commRate) => {
+                    const W = 560, H = 220;
+                    const padL = 58, padR = 72, padT = 22, padB = 30;
+                    const plotW = W - padL - padR;
+                    const plotH = H - padT - padB;
+
+                    const nextUpPts = [];
+                    const tradPts = [];
+                    let minVal = 0;
+                    let maxVal = 1000;
+
+                    for (let m = 0; m <= months; m++) {
+                        const cumRev = monthlyRev * m;
+                        const nuNet = cumRev * (1 - commRate);
+                        const trNet = cumRev - (monthlyRetainer * m);
+                        nextUpPts.push({ m, val: nuNet });
+                        tradPts.push({ m, val: trNet });
+                        if (nuNet > maxVal) maxVal = nuNet;
+                        if (trNet > maxVal) maxVal = trNet;
+                        if (trNet < minVal) minVal = trNet;
+                    }
+
+                    const range = Math.max(maxVal - minVal, 1000);
+                    const yMax = maxVal + range * 0.14;
+                    const yMin = minVal < 0 ? minVal - range * 0.14 : 0;
+
+                    const xFor = (m) => padL + (m / months) * plotW;
+                    const yFor = (v) => padT + ((yMax - v) / (yMax - yMin)) * plotH;
+                    const zeroY = yFor(0);
+
+                    const nuFinal = nextUpPts[months].val;
+                    const trFinal = tradPts[months].val;
+                    const tradColor = trFinal < 0 ? '#ef4444' : '#94a3b8';
+
+                    const legendSwatch = document.getElementById('legend-trad-swatch');
+                    if (legendSwatch) legendSwatch.style.backgroundColor = tradColor;
+
+                    const nuLine = nextUpPts.map((p, i) => `${i === 0 ? 'M' : 'L'} ${xFor(p.m).toFixed(1)} ${yFor(p.val).toFixed(1)}`).join(' ');
+                    const nuArea = `${nuLine} L ${xFor(months).toFixed(1)} ${zeroY.toFixed(1)} L ${xFor(0).toFixed(1)} ${zeroY.toFixed(1)} Z`;
+                    const trLine = tradPts.map((p, i) => `${i === 0 ? 'M' : 'L'} ${xFor(p.m).toFixed(1)} ${yFor(p.val).toFixed(1)}`).join(' ');
+
+                    const gridTicks = [yMax, yMax - (yMax - yMin) * 0.33, yMax - (yMax - yMin) * 0.66, yMin];
+                    const gridMarkup = gridTicks.map(val => {
+                        const y = yFor(val).toFixed(1);
+                        return `
+                            <line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#1e293b" stroke-width="1" />
+                            <text x="${padL - 8}" y="${Number(y) + 3}" fill="#64748b" font-size="10" text-anchor="end" font-weight="600">${fmtCurrency(val)}</text>
+                        `;
+                    }).join('');
+
+                    const step = months === 12 ? 2 : 1;
+                    let xLabels = '';
+                    for (let m = 0; m <= months; m += step) {
+                        xLabels += `<text x="${xFor(m).toFixed(1)}" y="${H - 8}" fill="#64748b" font-size="10" text-anchor="middle" font-weight="600">Mo ${m}</text>`;
+                    }
+
+                    let nuLabelY = yFor(nuFinal);
+                    let trLabelY = yFor(trFinal);
+                    if (Math.abs(nuLabelY - trLabelY) < 20) {
+                        if (nuLabelY <= trLabelY) {
+                            nuLabelY -= 10;
+                            trLabelY += 10;
+                        } else {
+                            nuLabelY += 10;
+                            trLabelY -= 10;
+                        }
+                    }
+
+                    svgChart.innerHTML = `
+                        <defs>
+                            <linearGradient id="nuAreaFill" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#2563eb" stop-opacity="0.35" />
+                                <stop offset="100%" stop-color="#2563eb" stop-opacity="0.02" />
+                            </linearGradient>
+                        </defs>
+                        ${gridMarkup}
+                        <line x1="${padL}" y1="${zeroY.toFixed(1)}" x2="${W - padR}" y2="${zeroY.toFixed(1)}" stroke="#475569" stroke-width="1.5" stroke-dasharray="4 4" />
+                        <text x="${padL + 4}" y="${(zeroY - 5).toFixed(1)}" fill="#94a3b8" font-size="9.5" font-weight="700">$0 Baseline</text>
+                        <path d="${nuArea}" fill="url(#nuAreaFill)" />
+                        <path d="${nuLine}" fill="none" stroke="#3b82f6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+                        <path d="${trLine}" fill="none" stroke="${tradColor}" stroke-width="2.5" stroke-dasharray="6 5" stroke-linecap="round" stroke-linejoin="round" />
+                        <circle cx="${xFor(months).toFixed(1)}" cy="${yFor(nuFinal).toFixed(1)}" r="4.5" fill="#3b82f6" stroke="#ffffff" stroke-width="2" />
+                        <text x="${(xFor(months) + 8).toFixed(1)}" y="${(nuLabelY + 4).toFixed(1)}" fill="#60a5fa" font-size="11" font-weight="800">${fmtCurrency(nuFinal)}</text>
+                        <circle cx="${xFor(months).toFixed(1)}" cy="${yFor(trFinal).toFixed(1)}" r="4.5" fill="${tradColor}" stroke="#0f172a" stroke-width="2" />
+                        <text x="${(xFor(months) + 8).toFixed(1)}" y="${(trLabelY + 4).toFixed(1)}" fill="${tradColor}" font-size="11" font-weight="800">${fmtCurrency(trFinal)}</text>
+                        ${xLabels}
+                    `;
+                };
+
+                const updateCalculator = () => {
+                    const retainer = parseInt(retainerInput.value, 10);
+                    const customers = parseInt(customersInput.value, 10);
+                    const avgSale = parseInt(saleInput.value, 10);
+                    const commRate = FIXED_COMMISSION_RATE;
+
+                    const setText = (id, text) => {
+                        const el = document.getElementById(id);
+                        if (el) el.textContent = text;
+                    };
+
+                    setText('calc-retainer-val', `$${retainer.toLocaleString()} / mo`);
+                    setText('calc-customers-val', `${customers} / mo`);
+                    setText('calc-sale-val', `$${avgSale.toLocaleString()}`);
+                    setText('chart-months-label', String(contractMonths));
+
+                    const monthlyRev = customers * avgSale;
+                    const totalRev = monthlyRev * contractMonths;
+                    const totalRetainer = retainer * contractMonths;
+                    const totalCommission = totalRev * commRate;
+                    const tradNet = totalRev - totalRetainer;
+                    const nextUpNet = totalRev - totalCommission;
+                    const breakEven = Math.ceil(retainer / avgSale);
+
+                    setText('kpi-trad-risk', fmtCurrency(totalRetainer));
+                    setText('kpi-breakeven', String(breakEven));
+                    setText('kpi-gross-rev', fmtCurrency(totalRev));
+
+                    const netCompareEl = document.getElementById('kpi-net-compare');
+                    if (netCompareEl) {
+                        netCompareEl.innerHTML = `NextUp Net (90%): <span class="text-brand-300 font-bold">${fmtCurrency(nextUpNet)}</span>`;
+                    }
+
+                    const tradNetEl = document.getElementById('summary-trad-net');
+                    if (tradNetEl) {
+                        tradNetEl.textContent = fmtCurrency(tradNet);
+                        tradNetEl.className = tradNet < 0
+                            ? 'text-sm sm:text-base font-extrabold text-rose-400'
+                            : 'text-sm sm:text-base font-extrabold text-white';
+                    }
+                    setText('summary-nextup-net', fmtCurrency(nextUpNet));
+
+                    const takeawayEl = document.getElementById('calc-takeaway');
+                    if (takeawayEl) {
+                        if (customers === 0) {
+                            takeawayEl.innerHTML = `In a 0-sale scenario, you lose <strong class="text-rose-400">${fmtCurrency(totalRetainer)}</strong> with a traditional agency vs. <strong class="text-emerald-400">$0</strong> with NextUp.`;
+                        } else if (tradNet < 0) {
+                            takeawayEl.innerHTML = `At ${customers} customers/mo, a traditional agency leaves you <strong class="text-rose-400">${fmtCurrency(tradNet)}</strong> in the red, while NextUp's flat 10% commission keeps you profitable at <strong class="text-emerald-400">${fmtCurrency(nextUpNet)}</strong>.`;
+                        } else {
+                            takeawayEl.innerHTML = `With <strong class="text-emerald-400">$0 upfront risk</strong> and a flat 10% commission, you keep <strong class="text-white">${fmtCurrency(nextUpNet)}</strong> (90%) over ${contractMonths} months (vs. ${fmtCurrency(tradNet)} traditional) without needing ${breakEven} sales/mo just to break even.`;
+                        }
+                    }
+
+                    renderChart(contractMonths, monthlyRev, retainer, commRate);
+                };
+
+                [retainerInput, customersInput, saleInput].forEach(input => {
+                    input.addEventListener('input', () => {
+                        clearPresetActive();
+                        updateCalculator();
+                    });
+                });
+
+                document.querySelectorAll('.term-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        document.querySelectorAll('.term-btn').forEach(b => b.classList.remove('is-active'));
+                        btn.classList.add('is-active');
+                        contractMonths = parseInt(btn.getAttribute('data-months'), 10) || 6;
+                        updateCalculator();
+                    });
+                });
+
+                document.querySelectorAll('.preset-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const key = btn.getAttribute('data-preset');
+                        const p = presets[key];
+                        if (!p) return;
+                        clearPresetActive();
+                        btn.classList.add('is-active');
+                        retainerInput.value = p.retainer;
+                        customersInput.value = p.customers;
+                        saleInput.value = p.sale;
+                        updateCalculator();
+                    });
+                });
+
+                updateCalculator();
+            }
+        } catch (err) {
+            console.error('Calculator error:', err);
+        }
+
+        // ------------------------------------------------------------------
+        // MODULE 5: INTERACTIVE FAQ ACCORDION
+        // ------------------------------------------------------------------
+        try {
+            document.querySelectorAll('.faq-trigger').forEach(trigger => {
                 trigger.addEventListener('click', () => {
                     const item = trigger.closest('.faq-item');
                     if (!item) return;
                     const isOpen = item.getAttribute('data-open') === 'true';
 
+                    // Close others for a clean accordion feel
                     document.querySelectorAll('.faq-item').forEach(other => {
                         other.setAttribute('data-open', 'false');
+                        const otherBtn = other.querySelector('.faq-trigger');
+                        if (otherBtn) otherBtn.setAttribute('aria-expanded', 'false');
                     });
 
                     if (!isOpen) {
                         item.setAttribute('data-open', 'true');
+                        trigger.setAttribute('aria-expanded', 'true');
                     }
                 });
             });
+        } catch (err) {
+            console.error('FAQ accordion error:', err);
+        }
 
-            // ----------------------------------------------------
-            // 5. Click-to-Copy Email with Slide-Down Toast
-            // ----------------------------------------------------
-            let toastTimer = null;
+        // ------------------------------------------------------------------
+        // MODULE 6: COPY EMAIL TO CLIPBOARD & SLIDE-DOWN TOAST
+        // ------------------------------------------------------------------
+        let toastTimeout = null;
 
-            function showCopyToast(message) {
-                const toast = document.getElementById('copy-toast');
-                const toastText = document.getElementById('copy-toast-text');
-                if (!toast || !toastText) return;
+        function showCopyToast(message) {
+            const toast = document.getElementById('copy-toast');
+            const textEl = document.getElementById('copy-toast-text');
+            if (!toast) return;
+            if (textEl && message) textEl.textContent = message;
 
-                toastText.textContent = message;
-                toast.classList.remove('-translate-y-full');
-                toast.classList.add('translate-y-4');
+            toast.classList.remove('-translate-y-full');
+            toast.classList.add('translate-y-4');
 
-                clearTimeout(toastTimer);
-                toastTimer = setTimeout(() => {
-                    toast.classList.remove('translate-y-4');
-                    toast.classList.add('-translate-y-full');
-                }, 2600);
-            }
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('translate-y-4');
+                toast.classList.add('-translate-y-full');
+            }, 2500);
+        }
 
-            function copyEmail(email) {
-                // Use execCommand first for maximum iframe compatibility, with Clipboard API fallback
-                try {
+        function copyEmailToClipboard(email) {
+            try {
+                const fallbackCopy = () => {
                     const textArea = document.createElement('textarea');
                     textArea.value = email;
                     textArea.style.position = 'fixed';
@@ -1238,45 +1922,36 @@
                     document.body.appendChild(textArea);
                     textArea.focus();
                     textArea.select();
-                    const copied = document.execCommand('copy');
+                    document.execCommand('copy');
                     document.body.removeChild(textArea);
-
-                    if (copied) {
-                        showCopyToast('Email copied to clipboard!');
-                        return;
-                    }
-                } catch (err) {
-                    // Fallback below
-                }
+                    showCopyToast('Email copied to clipboard!');
+                };
 
                 if (navigator.clipboard && window.isSecureContext) {
                     navigator.clipboard.writeText(email)
                         .then(() => showCopyToast('Email copied to clipboard!'))
-                        .catch(() => showCopyToast('Email: ' + email));
+                        .catch(() => fallbackCopy());
                 } else {
-                    showCopyToast('Email: ' + email);
+                    fallbackCopy();
                 }
+            } catch (err) {
+                console.error('Clipboard copy error:', err);
+                showCopyToast('Email: ' + email);
             }
+        }
 
-            const copyButtons = document.querySelectorAll('[data-copy-email]');
-            copyButtons.forEach(btn => {
-                btn.addEventListener('click', () => {
-                    const email = btn.getAttribute('data-copy-email');
-                    if (email) copyEmail(email);
-                });
-            });
-
-            // ----------------------------------------------------
-            // 6. Async Formspree Submission
-            // ----------------------------------------------------
+        // ------------------------------------------------------------------
+        // MODULE 7: ASYNC FORMSPREE SUBMISSION
+        // ------------------------------------------------------------------
+        try {
             const form = document.getElementById('contact-form');
             const formError = document.getElementById('form-error');
             const submitBtn = document.getElementById('submit-btn');
-            const submitBtnText = document.getElementById('submit-btn-text');
             const submitSpinner = document.getElementById('submit-spinner');
+            const submitBtnText = document.getElementById('submit-btn-text');
 
             if (form) {
-                form.addEventListener('submit', async (e) => {
+                form.addEventListener('submit', async function (e) {
                     e.preventDefault();
 
                     const actionUrl = form.getAttribute('action');
@@ -1291,15 +1966,13 @@
                         const response = await fetch(actionUrl, {
                             method: 'POST',
                             body: formData,
-                            headers: {
-                                'Accept': 'application/json'
-                            }
+                            headers: { 'Accept': 'application/json' }
                         });
 
                         if (response.ok) {
                             hasSubmittedForm = true;
                             form.reset();
-                            navigateTo('thank-you');
+                            navigateTo('thank-you', null, true);
                         } else {
                             let errorMessage = 'Oops! There was a problem submitting your form.';
                             try {
@@ -1308,7 +1981,7 @@
                                     errorMessage = data.errors.map(err => err.message).join(', ');
                                 }
                             } catch (parseErr) {
-                                // Keep default error message
+                                // Keep default message
                             }
                             if (formError) {
                                 formError.textContent = errorMessage;
@@ -1327,7 +2000,9 @@
                     }
                 });
             }
-        });
+        } catch (err) {
+            console.error('Form init error:', err);
+        }
     </script>
 </body>
 </html>
