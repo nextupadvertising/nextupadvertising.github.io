@@ -11,10 +11,10 @@
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
 
-    <!-- Google Fonts: Inter -->
+    <!-- Google Fonts: Inter & Roboto Slab -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Roboto+Slab:wght@500;600;700&display=swap" rel="stylesheet">
 
     <!-- Tailwind Custom Configuration -->
     <script>
@@ -23,6 +23,7 @@
                 extend: {
                     fontFamily: {
                         sans: ['Inter', 'sans-serif'],
+                        display: ['"Roboto Slab"', 'Georgia', 'serif'],
                     },
                     colors: {
                         brand: {
@@ -68,14 +69,8 @@
             outline-offset: 2px;
         }
 
-        /* Subtle Architectural Line-Grid Background */
-        .bg-grid {
-            background-image:
-                linear-gradient(to right, rgba(148, 163, 184, 0.14) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(148, 163, 184, 0.14) 1px, transparent 1px);
-            background-size: 44px 44px;
-            mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, #000 45%, transparent 100%);
-            -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, #000 45%, transparent 100%);
+        h1, h2, h3 {
+            font-family: 'Roboto Slab', Georgia, serif;
         }
 
         /* Scroll-Morphing Glassmorphic Navbar */
@@ -197,12 +192,12 @@
             background-color: #2563eb;
             color: #ffffff;
             border-color: #2563eb;
-            box-shadow: 0 6px 16px -4px rgba(37, 99, 235, 0.45);
+            box-shadow: 0 1px 2px rgba(37, 99, 235, 0.25);
         }
         .term-btn.is-active {
             background-color: #2563eb;
             color: #ffffff;
-            box-shadow: 0 4px 12px -2px rgba(37, 99, 235, 0.45);
+            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.15);
         }
 
         /* Scroll-Scrubbed Process Step Active State */
@@ -228,20 +223,20 @@
         input[type="range"].brand-slider {
             -webkit-appearance: none;
             appearance: none;
-            height: 8px;
+            height: 6px;
             border-radius: 9999px;
-            background: #334155;
+            background: #e2e8f0;
             outline: none;
         }
         input[type="range"].brand-slider::-webkit-slider-thumb {
             -webkit-appearance: none;
             appearance: none;
-            width: 22px;
-            height: 22px;
+            width: 20px;
+            height: 20px;
             border-radius: 50%;
-            background: linear-gradient(135deg, #2563eb, #3b82f6);
+            background: #2563eb;
             border: 3px solid #ffffff;
-            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.45);
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.25), 0 0 0 1px rgba(37, 99, 235, 0.3);
             cursor: pointer;
             transition: transform 0.15s ease;
         }
@@ -249,12 +244,12 @@
             transform: scale(1.12);
         }
         input[type="range"].brand-slider::-moz-range-thumb {
-            width: 22px;
-            height: 22px;
+            width: 20px;
+            height: 20px;
             border-radius: 50%;
-            background: linear-gradient(135deg, #2563eb, #3b82f6);
+            background: #2563eb;
             border: 3px solid #ffffff;
-            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.45);
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.25), 0 0 0 1px rgba(37, 99, 235, 0.3);
             cursor: pointer;
         }
 
@@ -465,7 +460,6 @@
 
             <!-- 1. HERO SECTION -->
             <section id="hero-section" class="relative bg-white overflow-hidden pt-20 pb-20 lg:pt-28 lg:pb-28 border-b border-slate-200/80">
-                <div data-parallax="0.14" class="absolute inset-0 bg-grid pointer-events-none will-change-transform"></div>
                 <div class="absolute inset-x-0 -top-40 h-[32rem] bg-[radial-gradient(ellipse_at_top,rgba(37,99,235,0.10),transparent_65%)] pointer-events-none"></div>
 
                 <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
@@ -703,7 +697,6 @@
         <div id="process" class="page-section hidden">
             <!-- Interior Page Header -->
             <section class="relative overflow-hidden border-b border-slate-200 bg-white">
-                <div data-parallax="0.08" class="absolute inset-0 bg-grid pointer-events-none will-change-transform"></div>
                 <div class="absolute inset-x-0 -top-40 h-80 bg-[radial-gradient(ellipse_at_top,rgba(37,99,235,0.10),transparent_65%)] pointer-events-none"></div>
                 <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20">
                     <div class="max-w-3xl">
@@ -904,7 +897,6 @@
         <div id="roi" class="page-section hidden">
             <!-- Interior Page Header -->
             <section class="relative overflow-hidden border-b border-slate-200 bg-white">
-                <div data-parallax="0.08" class="absolute inset-0 bg-grid pointer-events-none will-change-transform"></div>
                 <div class="absolute inset-x-0 -top-40 h-80 bg-[radial-gradient(ellipse_at_top,rgba(37,99,235,0.10),transparent_65%)] pointer-events-none"></div>
                 <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20">
                     <div class="max-w-3xl">
@@ -927,179 +919,159 @@
             <!-- Interactive Agency Cost & ROI Risk Calculator -->
             <section id="calculator" class="py-16 lg:py-20 bg-white">
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <div class="reveal-scale bg-slate-900 text-white rounded-2xl p-6 sm:p-8 lg:p-10 shadow-xl ring-1 ring-slate-800">
-                        <!-- Header & Quick Scenario Presets -->
-                        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-slate-800">
-                            <div class="max-w-2xl">
-                                <span class="inline-block px-3 py-1 rounded-full bg-brand-500/15 text-brand-300 border border-brand-500/30 text-xs font-semibold uppercase tracking-wider mb-3">
-                                    Interactive Agency Cost &amp; ROI Risk Calculator
-                                </span>
-                                <h2 class="text-2xl font-bold tracking-tight text-white">
-                                    Run the numbers
-                                </h2>
-                                <p class="text-slate-400 text-sm sm:text-base mt-1.5 leading-relaxed">
-                                    Compare cumulative net profit after agency fees over 3, 6, or 12 months.
-                                </p>
+                    <div class="reveal-scale card overflow-hidden">
+                        <!-- Toolbar: title + presets -->
+                        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 px-6 sm:px-8 py-5 border-b border-slate-200">
+                            <div>
+                                <h2 class="text-xl font-bold text-slate-900">Run the numbers</h2>
+                                <p class="text-sm text-slate-500 mt-0.5">Cumulative net profit after agency fees.</p>
                             </div>
-
-                            <!-- 3 Quick Scenario Presets -->
                             <div class="flex flex-wrap gap-2">
-                                <button type="button" data-preset="worst" class="preset-btn px-3.5 py-2 rounded-lg text-xs font-semibold border border-slate-700 bg-slate-800/80 text-slate-300 hover:text-white hover:border-slate-500 transition-all cursor-pointer">
+                                <button type="button" data-preset="worst" class="preset-btn px-3.5 py-2 rounded-lg text-xs font-semibold border border-slate-200 bg-white text-slate-600 hover:text-slate-900 hover:border-slate-300 transition-all cursor-pointer">
                                     Worst Case (0 Sales)
                                 </button>
-                                <button type="button" data-preset="steady" class="preset-btn is-active px-3.5 py-2 rounded-lg text-xs font-semibold border border-slate-700 bg-slate-800/80 text-slate-300 hover:text-white hover:border-slate-500 transition-all cursor-pointer">
+                                <button type="button" data-preset="steady" class="preset-btn is-active px-3.5 py-2 rounded-lg text-xs font-semibold border border-slate-200 bg-white text-slate-600 hover:text-slate-900 hover:border-slate-300 transition-all cursor-pointer">
                                     Steady Growth
                                 </button>
-                                <button type="button" data-preset="scaling" class="preset-btn px-3.5 py-2 rounded-lg text-xs font-semibold border border-slate-700 bg-slate-800/80 text-slate-300 hover:text-white hover:border-slate-500 transition-all cursor-pointer">
+                                <button type="button" data-preset="scaling" class="preset-btn px-3.5 py-2 rounded-lg text-xs font-semibold border border-slate-200 bg-white text-slate-600 hover:text-slate-900 hover:border-slate-300 transition-all cursor-pointer">
                                     Strong Scaling
                                 </button>
                             </div>
                         </div>
 
-                        <!-- Two-Column Calculator Body -->
-                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 pt-8">
-                            <!-- Left Column: Controls -->
-                            <div class="lg:col-span-5 space-y-5">
-                                <!-- Contract Length Toggle -->
-                                <div class="bg-slate-800/50 rounded-xl p-4 border border-slate-700/60">
-                                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-3">Contract Length</label>
-                                    <div class="grid grid-cols-3 gap-2 bg-slate-950/80 p-1 rounded-lg border border-slate-800">
-                                        <button type="button" data-months="3" class="term-btn py-2 rounded-md text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition-all cursor-pointer">3 Months</button>
-                                        <button type="button" data-months="6" class="term-btn is-active py-2 rounded-md text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition-all cursor-pointer">6 Months</button>
-                                        <button type="button" data-months="12" class="term-btn py-2 rounded-md text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition-all cursor-pointer">12 Months</button>
+                        <div class="grid grid-cols-1 lg:grid-cols-12">
+                            <!-- Controls -->
+                            <div class="lg:col-span-5 p-6 sm:p-8 space-y-7 bg-slate-50/60 border-b lg:border-b-0 lg:border-r border-slate-200">
+                                <div>
+                                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-3">Contract Length</label>
+                                    <div class="grid grid-cols-3 gap-1 bg-white p-1 rounded-lg border border-slate-200">
+                                        <button type="button" data-months="3" class="term-btn py-2 rounded-md text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition-all cursor-pointer">3 Months</button>
+                                        <button type="button" data-months="6" class="term-btn is-active py-2 rounded-md text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition-all cursor-pointer">6 Months</button>
+                                        <button type="button" data-months="12" class="term-btn py-2 rounded-md text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition-all cursor-pointer">12 Months</button>
                                     </div>
                                 </div>
 
-                                <!-- Slider 1: Traditional Agency Monthly Retainer -->
-                                <div class="bg-slate-800/50 rounded-xl p-4 border border-slate-700/60">
-                                    <div class="flex items-center justify-between mb-2">
-                                        <label for="calc-retainer" class="text-xs sm:text-sm font-semibold text-slate-200">Traditional Agency Monthly Retainer</label>
-                                        <span id="calc-retainer-val" class="text-sm sm:text-base font-bold text-brand-400">$2,500 / mo</span>
+                                <div>
+                                    <div class="flex items-center justify-between mb-3">
+                                        <label for="calc-retainer" class="text-sm font-medium text-slate-700">Traditional Agency Monthly Retainer</label>
+                                        <span id="calc-retainer-val" class="text-sm font-semibold text-brand-600">$2,500 / mo</span>
                                     </div>
                                     <input type="range" id="calc-retainer" min="500" max="10000" step="250" value="2500" class="brand-slider w-full" aria-label="Traditional agency monthly retainer">
-                                    <div class="flex justify-between text-[11px] text-slate-500 font-medium mt-1.5">
+                                    <div class="flex justify-between text-[11px] text-slate-400 font-medium mt-2">
                                         <span>$500/mo</span>
                                         <span>$10,000/mo</span>
                                     </div>
                                 </div>
 
-                                <!-- Slider 2: Average Customer / Sale Value -->
-                                <div class="bg-slate-800/50 rounded-xl p-4 border border-slate-700/60">
-                                    <div class="flex items-center justify-between mb-2">
-                                        <label for="calc-sale" class="text-xs sm:text-sm font-semibold text-slate-200">Average Customer / Sale Value</label>
-                                        <span id="calc-sale-val" class="text-sm sm:text-base font-bold text-brand-400">$400</span>
+                                <div>
+                                    <div class="flex items-center justify-between mb-3">
+                                        <label for="calc-sale" class="text-sm font-medium text-slate-700">Average Customer / Sale Value</label>
+                                        <span id="calc-sale-val" class="text-sm font-semibold text-brand-600">$400</span>
                                     </div>
                                     <input type="range" id="calc-sale" min="50" max="5000" step="50" value="400" class="brand-slider w-full" aria-label="Average customer or sale value">
-                                    <div class="flex justify-between text-[11px] text-slate-500 font-medium mt-1.5">
+                                    <div class="flex justify-between text-[11px] text-slate-400 font-medium mt-2">
                                         <span>$50</span>
                                         <span>$5,000</span>
                                     </div>
                                 </div>
 
-                                <!-- Slider 3: Expected New Customers / Month -->
-                                <div class="bg-slate-800/50 rounded-xl p-4 border border-slate-700/60">
-                                    <div class="flex items-center justify-between mb-2">
-                                        <label for="calc-customers" class="text-xs sm:text-sm font-semibold text-slate-200">Expected New Customers / Month</label>
-                                        <span id="calc-customers-val" class="text-sm sm:text-base font-bold text-brand-400">12 / mo</span>
+                                <div>
+                                    <div class="flex items-center justify-between mb-3">
+                                        <label for="calc-customers" class="text-sm font-medium text-slate-700">Expected New Customers / Month</label>
+                                        <span id="calc-customers-val" class="text-sm font-semibold text-brand-600">12 / mo</span>
                                     </div>
                                     <input type="range" id="calc-customers" min="0" max="50" step="1" value="12" class="brand-slider w-full" aria-label="Expected new customers per month">
-                                    <div class="flex justify-between text-[11px] text-slate-500 font-medium mt-1.5">
+                                    <div class="flex justify-between text-[11px] text-slate-400 font-medium mt-2">
                                         <span>0 (Worst Case)</span>
                                         <span>50 / mo</span>
                                     </div>
                                 </div>
 
-                                <!-- Static NextUp Commission Assumption Badge -->
-                                <div class="flex items-center justify-between bg-brand-900/30 border border-brand-500/30 rounded-xl px-4 py-3">
-                                    <span class="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-brand-200">
-                                        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-                                        Flat 10% Commission &bull; $0 Upfront
-                                    </span>
-                                    <span class="text-[11px] font-semibold text-brand-300/90">You Keep 90%</span>
+                                <div class="flex items-center justify-between rounded-lg border border-brand-100 bg-brand-50 px-4 py-3">
+                                    <span class="text-sm font-medium text-brand-700">Flat 10% Commission &bull; $0 Upfront</span>
+                                    <span class="text-xs font-semibold text-brand-600">You Keep 90%</span>
                                 </div>
                             </div>
 
-                            <!-- Right Column: 3 KPI Cards + Live SVG Chart -->
-                            <div class="lg:col-span-7 flex flex-col gap-5">
-                                <!-- 3 Live KPI Cards -->
-                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                                    <div class="bg-slate-800/50 rounded-xl p-4 border border-slate-700/60">
-                                        <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Upfront Retainer Risk Saved</p>
+                            <!-- Results -->
+                            <div class="lg:col-span-7 p-6 sm:p-8 flex flex-col gap-6">
+                                <div class="grid grid-cols-1 sm:grid-cols-3 border border-slate-200 rounded-xl divide-y sm:divide-y-0 sm:divide-x divide-slate-200">
+                                    <div class="p-4">
+                                        <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Upfront Retainer Risk Saved</p>
                                         <div class="mt-2 flex items-baseline gap-2">
-                                            <span id="kpi-trad-risk" class="text-xl font-bold text-rose-400">$15,000</span>
+                                            <span id="kpi-trad-risk" class="text-xl font-bold text-rose-600">$15,000</span>
                                             <span class="text-xs text-slate-400">vs.</span>
-                                            <span class="text-xl font-bold text-emerald-400">$0</span>
+                                            <span class="text-xl font-bold text-brand-600">$0</span>
                                         </div>
-                                        <p class="text-[11px] text-slate-400 mt-1">Traditional vs. NextUp</p>
+                                        <p class="text-xs text-slate-500 mt-1">Traditional vs. NextUp</p>
                                     </div>
 
-                                    <div class="bg-slate-800/50 rounded-xl p-4 border border-slate-700/60">
-                                        <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Break-Even Customers / Mo</p>
+                                    <div class="p-4">
+                                        <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Break-Even Customers / Mo</p>
                                         <div class="mt-2 flex items-baseline gap-2">
-                                            <span id="kpi-breakeven" class="text-xl font-bold text-white">7</span>
+                                            <span id="kpi-breakeven" class="text-xl font-bold text-slate-900">7</span>
                                             <span class="text-xs text-slate-400">vs.</span>
-                                            <span class="text-xl font-bold text-brand-400">0</span>
+                                            <span class="text-xl font-bold text-brand-600">0</span>
                                         </div>
-                                        <p class="text-[11px] text-emerald-400/90 mt-1">NextUp: Profitable from Sale #1</p>
+                                        <p class="text-xs text-emerald-600 mt-1">NextUp: Profitable from Sale #1</p>
                                     </div>
 
-                                    <div class="bg-slate-800/50 rounded-xl p-4 border border-slate-700/60">
-                                        <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Projected Gross Revenue</p>
-                                        <p id="kpi-gross-rev" class="text-xl font-bold text-white mt-2">$24,000</p>
-                                        <p id="kpi-net-compare" class="text-[11px] text-slate-300 mt-1">NextUp Net (90%): <span class="text-brand-300 font-bold">$21,600</span></p>
+                                    <div class="p-4">
+                                        <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Projected Gross Revenue</p>
+                                        <p id="kpi-gross-rev" class="text-xl font-bold text-slate-900 mt-2">$28,800</p>
+                                        <p id="kpi-net-compare" class="text-xs text-slate-500 mt-1">NextUp Net (90%): <span class="text-brand-600 font-semibold">$25,920</span></p>
                                     </div>
                                 </div>
 
-                                <!-- Live Cumulative Net Return SVG Chart -->
-                                <div class="bg-slate-950/80 rounded-xl p-4 sm:p-5 border border-slate-800 flex-grow flex flex-col justify-between">
+                                <div class="flex-grow flex flex-col">
                                     <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                                         <div>
-                                            <p class="text-sm font-bold text-white">Cumulative Net Return (After Agency Fees)</p>
-                                            <p class="text-xs text-slate-400">Month 0 through Month <span id="chart-months-label">6</span></p>
+                                            <p class="text-sm font-semibold text-slate-900">Cumulative Net Return (After Agency Fees)</p>
+                                            <p class="text-xs text-slate-500">Month 0 through Month <span id="chart-months-label">6</span></p>
                                         </div>
-                                        <div class="flex items-center gap-4 text-xs font-semibold">
-                                            <span class="inline-flex items-center gap-1.5 text-brand-300">
-                                                <span class="w-3 h-0.5 bg-brand-500 inline-block rounded"></span>
+                                        <div class="flex items-center gap-4 text-xs font-medium text-slate-600">
+                                            <span class="inline-flex items-center gap-1.5">
+                                                <span class="w-3 h-0.5 bg-brand-600 inline-block rounded"></span>
                                                 NextUp Net
                                             </span>
-                                            <span class="inline-flex items-center gap-1.5 text-slate-300">
+                                            <span class="inline-flex items-center gap-1.5">
                                                 <span id="legend-trad-swatch" class="w-3 h-0.5 bg-slate-400 inline-block"></span>
                                                 Traditional Net
                                             </span>
                                         </div>
                                     </div>
-
                                     <svg id="roi-svg-chart" viewBox="0 0 560 220" class="w-full h-52 sm:h-56 overflow-visible" role="img" aria-label="Cumulative net return comparison chart"></svg>
                                 </div>
 
-                                <!-- Net Profit Comparison Mini Strip -->
-                                <div class="grid grid-cols-2 gap-4">
-                                    <div class="bg-slate-800/50 rounded-xl p-3.5 border border-slate-700/60 flex items-center justify-between">
-                                        <span class="text-xs font-semibold text-slate-400">Traditional Net Profit</span>
-                                        <span id="summary-trad-net" class="text-sm sm:text-base font-bold text-white">$9,000</span>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <div class="rounded-lg border border-slate-200 px-4 py-3 flex items-center justify-between gap-2">
+                                        <span class="text-xs font-medium text-slate-500">Traditional Net Profit</span>
+                                        <span id="summary-trad-net" class="text-sm sm:text-base font-bold text-slate-900">$13,800</span>
                                     </div>
-                                    <div class="bg-brand-900/35 rounded-xl p-3.5 border border-brand-500/40 flex items-center justify-between">
-                                        <span class="text-xs font-semibold text-brand-200">NextUp Net Profit</span>
-                                        <span id="summary-nextup-net" class="text-sm sm:text-base font-bold text-brand-300">$21,600</span>
+                                    <div class="rounded-lg border border-brand-200 bg-brand-50 px-4 py-3 flex items-center justify-between gap-2">
+                                        <span class="text-xs font-medium text-brand-700">NextUp Net Profit</span>
+                                        <span id="summary-nextup-net" class="text-sm sm:text-base font-bold text-brand-700">$25,920</span>
                                     </div>
                                 </div>
                             </div>
                         </div>
 
-                        <!-- Dynamic Takeaway Banner -->
-                        <div class="mt-8 pt-6 border-t border-slate-800 flex flex-col md:flex-row md:items-center justify-between gap-4">
-                            <p id="calc-takeaway" class="text-sm sm:text-base font-medium text-slate-200 leading-relaxed">
-                                With <strong class="text-emerald-400">$0 upfront risk</strong>, you keep <strong class="text-white">$21,600</strong> after commission over 6 months without ever going negative.
+                        <!-- Footer: takeaway + CTA -->
+                        <div class="border-t border-slate-200 px-6 sm:px-8 py-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                            <p id="calc-takeaway" class="text-sm sm:text-base text-slate-600 leading-relaxed">
+                                With <strong class="text-emerald-600">$0 upfront risk</strong>, you keep <strong class="text-slate-900">$25,920</strong> after commission over 6 months.
                             </p>
                             <button type="button" data-navigate="contact" class="btn btn-primary btn-md flex-shrink-0">
                                 Lock In $0 Upfront Risk
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg>
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                                </svg>
                             </button>
                         </div>
-                        <p class="mt-3 text-[11px] text-slate-500">
-                            * Illustrative comparison of agency fees only (excludes optional ad spend and business COGS). Commission terms are tailored to each partner.
-                        </p>
                     </div>
+                    <p class="mt-4 text-xs text-slate-500">
+                        * Illustrative comparison of agency fees only (excludes optional ad spend and business COGS). Commission terms are tailored to each partner.
+                    </p>
                 </div>
             </section>
 
@@ -1131,7 +1103,6 @@
         <div id="why-nextup" class="page-section hidden">
             <!-- Interior Page Header -->
             <section class="relative overflow-hidden border-b border-slate-200 bg-white">
-                <div data-parallax="0.08" class="absolute inset-0 bg-grid pointer-events-none will-change-transform"></div>
                 <div class="absolute inset-x-0 -top-40 h-80 bg-[radial-gradient(ellipse_at_top,rgba(37,99,235,0.10),transparent_65%)] pointer-events-none"></div>
                 <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20">
                     <div class="max-w-3xl">
@@ -1312,7 +1283,6 @@
         <div id="faq" class="page-section hidden">
             <!-- Interior Page Header -->
             <section class="relative overflow-hidden border-b border-slate-200 bg-white">
-                <div data-parallax="0.08" class="absolute inset-0 bg-grid pointer-events-none will-change-transform"></div>
                 <div class="absolute inset-x-0 -top-40 h-80 bg-[radial-gradient(ellipse_at_top,rgba(37,99,235,0.10),transparent_65%)] pointer-events-none"></div>
                 <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20">
                     <div class="max-w-3xl">
@@ -1460,7 +1430,6 @@
         <div id="about" class="page-section hidden">
             <!-- Interior Page Header -->
             <section class="relative overflow-hidden border-b border-slate-200 bg-white">
-                <div data-parallax="0.08" class="absolute inset-0 bg-grid pointer-events-none will-change-transform"></div>
                 <div class="absolute inset-x-0 -top-40 h-80 bg-[radial-gradient(ellipse_at_top,rgba(37,99,235,0.10),transparent_65%)] pointer-events-none"></div>
                 <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20">
                     <div class="max-w-3xl">
@@ -1579,7 +1548,6 @@
         <div id="contact" class="page-section hidden">
             <!-- Interior Page Header -->
             <section class="relative overflow-hidden border-b border-slate-200 bg-white">
-                <div data-parallax="0.08" class="absolute inset-0 bg-grid pointer-events-none will-change-transform"></div>
                 <div class="absolute inset-x-0 -top-40 h-80 bg-[radial-gradient(ellipse_at_top,rgba(37,99,235,0.10),transparent_65%)] pointer-events-none"></div>
                 <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20">
                     <div class="max-w-3xl">
@@ -2253,7 +2221,7 @@
 
                     const nuFinal = nextUpPts[months].val;
                     const trFinal = tradPts[months].val;
-                    const tradColor = trFinal < 0 ? '#ef4444' : '#94a3b8';
+                    const tradColor = trFinal < 0 ? '#e11d48' : '#94a3b8';
 
                     const legendSwatch = document.getElementById('legend-trad-swatch');
                     if (legendSwatch) legendSwatch.style.backgroundColor = tradColor;
@@ -2266,7 +2234,7 @@
                     const gridMarkup = gridTicks.map(val => {
                         const y = yFor(val).toFixed(1);
                         return `
-                            <line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#1e293b" stroke-width="1" />
+                            <line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#e2e8f0" stroke-width="1" />
                             <text x="${padL - 8}" y="${Number(y) + 3}" fill="#64748b" font-size="10" text-anchor="end" font-weight="600">${fmtCurrency(val)}</text>
                         `;
                     }).join('');
@@ -2292,20 +2260,20 @@
                     svgChart.innerHTML = `
                         <defs>
                             <linearGradient id="nuAreaFill" x1="0" y1="0" x2="0" y2="1">
-                                <stop offset="0%" stop-color="#2563eb" stop-opacity="0.35" />
-                                <stop offset="100%" stop-color="#2563eb" stop-opacity="0.02" />
+                                <stop offset="0%" stop-color="#2563eb" stop-opacity="0.16" />
+                                <stop offset="100%" stop-color="#2563eb" stop-opacity="0" />
                             </linearGradient>
                         </defs>
                         ${gridMarkup}
-                        <line x1="${padL}" y1="${zeroY.toFixed(1)}" x2="${W - padR}" y2="${zeroY.toFixed(1)}" stroke="#475569" stroke-width="1.5" stroke-dasharray="4 4" />
-                        <text x="${padL + 4}" y="${(zeroY - 5).toFixed(1)}" fill="#94a3b8" font-size="9.5" font-weight="700">$0 Baseline</text>
+                        <line x1="${padL}" y1="${zeroY.toFixed(1)}" x2="${W - padR}" y2="${zeroY.toFixed(1)}" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4 4" />
+                        <text x="${padL + 4}" y="${(zeroY - 5).toFixed(1)}" fill="#64748b" font-size="9.5" font-weight="700">$0 Baseline</text>
                         <path d="${nuArea}" fill="url(#nuAreaFill)" />
-                        <path d="${nuLine}" fill="none" stroke="#3b82f6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+                        <path d="${nuLine}" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
                         <path d="${trLine}" fill="none" stroke="${tradColor}" stroke-width="2.5" stroke-dasharray="6 5" stroke-linecap="round" stroke-linejoin="round" />
-                        <circle cx="${xFor(months).toFixed(1)}" cy="${yFor(nuFinal).toFixed(1)}" r="4.5" fill="#3b82f6" stroke="#ffffff" stroke-width="2" />
-                        <text x="${(xFor(months) + 8).toFixed(1)}" y="${(nuLabelY + 4).toFixed(1)}" fill="#60a5fa" font-size="11" font-weight="800">${fmtCurrency(nuFinal)}</text>
-                        <circle cx="${xFor(months).toFixed(1)}" cy="${yFor(trFinal).toFixed(1)}" r="4.5" fill="${tradColor}" stroke="#0f172a" stroke-width="2" />
-                        <text x="${(xFor(months) + 8).toFixed(1)}" y="${(trLabelY + 4).toFixed(1)}" fill="${tradColor}" font-size="11" font-weight="800">${fmtCurrency(trFinal)}</text>
+                        <circle cx="${xFor(months).toFixed(1)}" cy="${yFor(nuFinal).toFixed(1)}" r="4.5" fill="#2563eb" stroke="#ffffff" stroke-width="2" />
+                        <text x="${(xFor(months) + 8).toFixed(1)}" y="${(nuLabelY + 4).toFixed(1)}" fill="#2563eb" font-size="11" font-weight="700">${fmtCurrency(nuFinal)}</text>
+                        <circle cx="${xFor(months).toFixed(1)}" cy="${yFor(trFinal).toFixed(1)}" r="4.5" fill="${tradColor}" stroke="#ffffff" stroke-width="2" />
+                        <text x="${(xFor(months) + 8).toFixed(1)}" y="${(trLabelY + 4).toFixed(1)}" fill="${tradColor}" font-size="11" font-weight="700">${fmtCurrency(trFinal)}</text>
                         ${xLabels}
                     `;
                 };
@@ -2340,26 +2308,26 @@
 
                     const netCompareEl = document.getElementById('kpi-net-compare');
                     if (netCompareEl) {
-                        netCompareEl.innerHTML = `NextUp Net (90%): <span class="text-brand-300 font-bold">${fmtCurrency(nextUpNet)}</span>`;
+                        netCompareEl.innerHTML = `NextUp Net (90%): <span class="text-brand-600 font-semibold">${fmtCurrency(nextUpNet)}</span>`;
                     }
 
                     const tradNetEl = document.getElementById('summary-trad-net');
                     if (tradNetEl) {
                         tradNetEl.textContent = fmtCurrency(tradNet);
                         tradNetEl.className = tradNet < 0
-                            ? 'text-sm sm:text-base font-bold text-rose-400'
-                            : 'text-sm sm:text-base font-bold text-white';
+                            ? 'text-sm sm:text-base font-bold text-rose-600'
+                            : 'text-sm sm:text-base font-bold text-slate-900';
                     }
                     setText('summary-nextup-net', fmtCurrency(nextUpNet));
 
                     const takeawayEl = document.getElementById('calc-takeaway');
                     if (takeawayEl) {
                         if (customers === 0) {
-                            takeawayEl.innerHTML = `In a 0-sale scenario, you lose <strong class="text-rose-400">${fmtCurrency(totalRetainer)}</strong> with a traditional agency vs. <strong class="text-emerald-400">$0</strong> with NextUp.`;
+                            takeawayEl.innerHTML = `In a 0-sale scenario, you lose <strong class="text-rose-600">${fmtCurrency(totalRetainer)}</strong> with a traditional agency vs. <strong class="text-emerald-600">$0</strong> with NextUp.`;
                         } else if (tradNet < 0) {
-                            takeawayEl.innerHTML = `At ${customers} customers/mo, a traditional agency leaves you <strong class="text-rose-400">${fmtCurrency(tradNet)}</strong> in the red, while NextUp's flat 10% commission keeps you profitable at <strong class="text-emerald-400">${fmtCurrency(nextUpNet)}</strong>.`;
+                            takeawayEl.innerHTML = `At ${customers} customers/mo, a traditional agency leaves you <strong class="text-rose-600">${fmtCurrency(tradNet)}</strong> in the red, while NextUp's flat 10% commission keeps you profitable at <strong class="text-emerald-600">${fmtCurrency(nextUpNet)}</strong>.`;
                         } else {
-                            takeawayEl.innerHTML = `With <strong class="text-emerald-400">$0 upfront risk</strong> and a flat 10% commission, you keep <strong class="text-white">${fmtCurrency(nextUpNet)}</strong> (90%) over ${contractMonths} months (vs. ${fmtCurrency(tradNet)} traditional) without needing ${breakEven} sales/mo just to break even.`;
+                            takeawayEl.innerHTML = `With <strong class="text-emerald-600">$0 upfront risk</strong> and a flat 10% commission, you keep <strong class="text-slate-900">${fmtCurrency(nextUpNet)}</strong> (90%) over ${contractMonths} months (vs. ${fmtCurrency(tradNet)} traditional) without needing ${breakEven} sales/mo just to break even.`;
                         }
                     }
 
